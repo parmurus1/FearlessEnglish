@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fearless English by Mica — Aprenda inglês sem medo</title>
+<meta name="description" content="Aulas de inglês para mulheres e adolescentes aprenderem com leveza, confiança e sem medo de errar. Individual, em dupla, em grupo ou conversação com a Teacher Mica.">
+<meta property="og:title" content="Fearless English by Mica — Aprenda inglês sem medo">
+<meta property="og:description" content="Aulas de inglês com leveza, confiança e sem julgamentos. Conheça o método da Teacher Mica.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1F4A32">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231F4A32'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='%23E7B84E' font-family='Georgia,serif'%3E%E2%99%9B%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-deep:#173824;
+  --green:#1F4A32;
+  --green-soft:#28593C;
+  --pink-bg:#F7E3EC;
+  --pink-bg2:#F2D3E3;
+  --pink-hot:#F0349A;
+  --pink-hot2:#E01E88;
+  --magenta:#C6007D;
+  --cream:#FBF4EE;
+  --ink:#1B2A20;
+  --gold:#E7B84E;
+  --white:#FFFCF9;
+  --radius:28px;
+  --serif-display:'Fredoka', system-ui, sans-serif;
+  --body:'Manrope', system-ui, sans-serif;
+  --script:'Caveat', cursive;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{font-family:var(--serif-display);margin:0;}
+p{line-height:1.65;margin:0 0 1em;}
+ul{margin:0;padding:0;list-style:none;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+  border-radius:4px;
+}
+.nav-cta:focus-visible, .btn:focus-visible{outline-offset:4px;}
+
+/* ---------- image placeholders ---------- */
+/* Stand-ins for the real photos - swap the .ph blocks below for
+   <img> tags once the final pictures are ready. Sized to match the
+   aspect ratio each spot needs so nothing has to be re-laid out later. */
+.ph{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:16px;text-align:center;
+  border:1.5px dashed rgba(255,255,255,.35);
+}
+.ph svg{width:30px;height:30px;flex:none;opacity:.7;}
+.ph span{font-size:.76rem;font-weight:700;letter-spacing:.3px;max-width:22ch;line-height:1.35;}
+.ph--warm{background:linear-gradient(155deg,var(--pink-hot2),var(--magenta));color:rgba(255,255,255,.9);}
+.ph--cool{background:linear-gradient(155deg,var(--green-soft),var(--green-deep));color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.25);}
+.ph--soft{background:linear-gradient(155deg,var(--pink-bg2),var(--pink-bg));color:var(--magenta);border-color:rgba(198,0,125,.25);}
+.polaroid-ph{aspect-ratio:1/1;border-radius:2px;}
+.collage-img.ph{overflow:hidden;}
+
+/* ---------- progress bar ---------- */
+.progress-bar{
+  position:fixed;top:0;left:0;height:4px;width:0%;
+  background:linear-gradient(90deg,var(--pink-hot),var(--gold));
+  z-index:1000;
+  transition:width .1s linear;
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:18px 0;
+  transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+}
+.nav.scrolled{
+  background:rgba(23,56,36,0.92);
+  backdrop-filter:blur(10px);
+  padding:10px 0;
+  box-shadow:0 6px 24px rgba(0,0,0,0.15);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.nav-logo{display:flex;align-items:baseline;gap:6px;font-family:var(--serif-display);color:var(--white);white-space:nowrap;}
+.nav-logo-crown{color:var(--gold);font-size:14px;align-self:flex-start;}
+.nav-logo-text{font-weight:700;font-size:1.3rem;color:var(--pink-hot);letter-spacing:.2px;}
+.nav-logo-sub{color:var(--pink-bg);font-size:.85em;margin-left:4px;}
+.nav-logo-script{font-family:var(--script);color:var(--white);font-size:1.1rem;margin-left:4px;}
+.nav-links{display:flex;gap:28px;font-weight:600;font-size:.94rem;color:var(--pink-bg);}
+.nav-links a{opacity:.9;transition:opacity .2s, color .2s;position:relative;white-space:nowrap;}
+.nav-links a:hover{opacity:1;color:var(--gold);}
+.nav-cta{
+  background:var(--pink-hot);color:var(--white);padding:10px 20px;border-radius:999px;
+  font-weight:700;font-size:.9rem;white-space:nowrap;
+  transition:transform .25s ease, background .25s ease;
+  box-shadow:0 6px 18px rgba(240,52,154,0.35);
+}
+.nav-cta:hover{transform:translateY(-2px) scale(1.03);background:var(--pink-hot2);}
+.nav-burger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:40px;height:40px;border:none;background:transparent;cursor:pointer;padding:0;flex:none;
+}
+.nav-burger span{display:block;width:24px;height:2.5px;background:var(--white);border-radius:2px;transition:transform .3s ease, opacity .3s ease;}
+.nav-burger.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+.nav-burger.active span:nth-child(2){opacity:0;}
+.nav-burger.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:895;background:var(--green-deep);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  opacity:0;visibility:hidden;transform:translateY(-14px);
+  transition:opacity .3s ease, transform .3s ease, visibility .3s;
+}
+.mobile-menu.active{opacity:1;visibility:visible;transform:translateY(0);}
+.mobile-menu a{color:var(--pink-bg);font-family:var(--serif-display);font-size:1.5rem;font-weight:600;}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-menu .nav-cta{margin-top:6px;}
+body.menu-open{overflow:hidden;}
+
+@media(max-width:1240px){
+  .nav-links{display:none;}
+  .nav-burger{display:flex;}
+}
+@media(max-width:520px){
+  .nav-inner{padding:0 18px;}
+  .nav-logo-script{display:none;}
+  .nav-logo-text{font-size:1.05rem;}
+  .nav-cta{padding:9px 14px;font-size:.8rem;}
+  .nav-cta{display:none;}
+  .mobile-menu .nav-cta{display:inline-flex;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  background:radial-gradient(120% 100% at 15% 0%, var(--green-soft) 0%, var(--green) 55%, var(--green-deep) 100%);
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 32px 80px;
+  overflow:hidden;
+}
+.hero-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,0.06) 2px, transparent 2px);
+  background-size:26px 26px;
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;
+  position:relative;z-index:2;
+}
+.eyebrow-hand{
+  font-family:var(--script);
+  color:var(--gold);
+  font-size:1.5rem;
+  margin:0 0 6px;
+  transform:rotate(-2deg);
+}
+.hero-title{
+  color:var(--white);
+  font-size:clamp(2.2rem, 4.2vw, 3.5rem);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:-.5px;
+}
+.hero-underline{
+  color:var(--pink-hot);
+  position:relative;
+  white-space:nowrap;
+}
+.hero-underline::after{
+  content:'';
+  position:absolute;left:-2%;right:-2%;bottom:-6px;height:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M0 12 Q 25 2 50 12 T 100 12 T 150 12 T 200 12' fill='none' stroke='%23F0349A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+  background-size:100px 12px;
+  opacity:.9;
+}
+.hero-rotator-wrap{
+  color:var(--pink-bg);
+  font-size:1.2rem;
+  font-weight:600;
+  margin-top:22px;
+  min-height:1.6em;
+}
+.rotator{color:var(--gold);font-family:var(--script);font-size:1.35em;font-weight:700;}
+.hero-sub{color:rgba(255,255,255,.72);font-size:1.02rem;max-width:46ch;margin-top:10px;}
+.hero-actions{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 30px;border-radius:999px;font-weight:700;font-size:.98rem;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .25s ease;
+  cursor:pointer;border:none;
+}
+.btn-primary{
+  background:var(--pink-hot);color:var(--white);
+  box-shadow:0 10px 26px rgba(240,52,154,.4);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(240,52,154,.5);}
+.btn-ghost{color:var(--white);border:2px solid rgba(255,255,255,.4);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.btn-white{background:var(--white);color:var(--magenta);box-shadow:0 12px 30px rgba(0,0,0,.25);}
+.btn-white:hover{transform:translateY(-3px) scale(1.02);}
+
+.hero-media{position:relative;display:flex;justify-content:center;}
+.hero-arch{
+  width:min(430px, 90%);
+  aspect-ratio:9/11;
+  border-radius:220px 220px 24px 24px;
+  overflow:hidden;
+  border:8px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 60px rgba(0,0,0,.4);
+  will-change:transform;
+}
+.hero-arch img{width:100%;height:100%;object-fit:cover;}
+.sticker{
+  position:absolute;background:var(--white);color:var(--green-deep);
+  font-family:var(--script);font-size:1.15rem;font-weight:700;
+  padding:12px 18px;border-radius:18px;box-shadow:0 12px 24px rgba(0,0,0,.25);
+  animation:float 5s ease-in-out infinite;
+}
+.sticker-1{top:6%;left:-6%;transform:rotate(-8deg);animation-delay:0s;}
+.sticker-2{bottom:8%;right:-8%;transform:rotate(6deg);animation-delay:1.2s;background:var(--pink-hot);color:var(--white);}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg);}50%{transform:translateY(-10px) rotate(-6deg);}}
+.sticker-2{animation-name:float2;}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(6deg);}50%{transform:translateY(-10px) rotate(8deg);}}
+@media(max-width:880px){.sticker{display:none;}}
+
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:16px;
+  z-index:2;
+}
+.scroll-cue span{
+  position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  width:5px;height:9px;border-radius:3px;background:var(--gold);
+  animation:scrollcue 1.6s ease-in-out infinite;
+}
+@keyframes scrollcue{0%{opacity:1;top:6px;}70%{opacity:0;top:22px;}100%{opacity:0;top:6px;}}
+
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;text-align:left;}
+  .hero-media{order:-1;margin-bottom:20px;}
+  .hero-arch{width:280px;margin:0 auto;}
+}
+@media(max-width:560px){
+  .hero-rotator-wrap{min-height:2.6em;}
+}
+
+/* anchor targets should clear the fixed nav */
+#top, #sobre, #para-quem, #metodo, #modalidades, #depoimentos, #planos, #faq, #cta{
+  scroll-margin-top:96px;
+}
+
+/* ---------- marquee ---------- */
+/* Track width is measured and duplicated by JS (see script) so the
+   loop always covers the viewport exactly twice - this is what
+   prevents the blank gap / jump glitch on wide screens. */
+.marquee{
+  background:var(--pink-hot);
+  overflow:hidden;
+  padding:14px 0;
+}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:marquee 22s linear infinite;
+}
+.marquee-set{
+  display:flex;align-items:center;gap:18px;
+  padding-right:18px;
+  flex-shrink:0;
+  font-family:var(--serif-display);
+  font-weight:600;
+  font-size:1.05rem;
+  color:var(--white);
+  letter-spacing:.5px;
+  white-space:nowrap;
+}
+.marquee-set .dot{color:var(--gold);font-size:.8rem;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media(prefers-reduced-motion: reduce){.marquee-track{animation:none;}}
+
+/* ---------- sections generic ---------- */
+.section{padding:110px 32px;position:relative;}
+.h2-bubble{
+  display:inline-block;
+  font-size:clamp(1.9rem,3vw,2.6rem);
+  font-weight:600;
+  color:var(--pink-hot);
+  -webkit-text-stroke:8px var(--cream);
+  paint-order:stroke fill;
+  margin-bottom:34px;
+  line-height:1.2;
+}
+.h2-bubble-light{-webkit-text-stroke:8px var(--pink-bg);}
+.section.para-quem .h2-bubble-light,
+.section.modalidades .h2-bubble-light{-webkit-text-stroke-color:var(--green-deep);}
+
+/* ---------- sobre ---------- */
+.sobre{max-width:1200px;margin:0 auto;}
+.sobre-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:70px;align-items:center;}
+.polaroid{
+  background:var(--white);padding:16px 16px 46px;
+  box-shadow:0 25px 50px rgba(0,0,0,.15);
+  transform:rotate(-4deg);
+  border-radius:6px;
+  max-width:340px;margin:0 auto;
+  position:relative;
+}
+.polaroid img,
+.polaroid .ph{border-radius:2px;}
+.polaroid-photo{width:100%;aspect-ratio:1/1;object-fit:cover;}
+.tape{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:90px;height:28px;background:rgba(247,227,236,.85);
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+.sobre-text p{color:var(--ink);font-size:1.04rem;max-width:56ch;}
+.no-need-list{margin:18px 0;}
+.no-need-list li{
+  padding-left:26px;position:relative;color:var(--green-soft);font-weight:600;margin-bottom:6px;
+}
+.no-need-list li::before{content:'✕';position:absolute;left:0;color:var(--pink-hot);font-weight:800;}
+.emphasis{font-family:var(--script);font-size:1.7rem;color:var(--pink-hot2);margin-top:14px;}
+
+@media(max-width:900px){.sobre-grid{grid-template-columns:1fr;} .polaroid{margin-bottom:20px;}}
+
+/* ---------- para quem ---------- */
+.para-quem{
+  background:var(--green-deep);
+  color:var(--white);
+}
+.para-quem-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;align-items:center;
+}
+.lead{color:var(--pink-bg);font-size:1.1rem;margin-bottom:28px;}
+.pq-group{margin-bottom:26px;}
+.pq-group:last-child{margin-bottom:0;}
+.pq-group-title{
+  font-family:var(--script);color:var(--gold);font-size:1.3rem;font-weight:700;
+  margin-bottom:12px;transform:rotate(-1deg);
+}
+.check-list li{
+  display:flex;align-items:flex-start;gap:14px;margin-bottom:13px;
+  font-size:1.02rem;color:rgba(255,255,255,.9);
+}
+.check-list svg{
+  width:24px;height:24px;flex:none;margin-top:1px;
+}
+.check-list svg path{
+  fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:40;stroke-dashoffset:40;
+  transition:stroke-dashoffset .5s ease;
+}
+.check-list li.checked svg path{stroke-dashoffset:0;}
+
+/* one main circle carries the focal weight; two smaller ones orbit
+   it, tucked partly behind so the group reads as a single cluster
+   instead of three same-size photos floating separately */
+.collage{position:relative;height:400px;max-width:420px;margin:0 auto;}
+.collage-img{position:absolute;border-radius:50%;border:6px solid var(--green-deep);box-shadow:0 20px 40px rgba(0,0,0,.35);object-fit:cover;transition:transform .35s ease;}
+.collage-1{width:250px;height:250px;top:6%;left:50%;transform:translateX(-50%);z-index:1;}
+.collage-2{width:165px;height:165px;top:0;right:2%;z-index:3;transform:rotate(4deg);}
+.collage-3{width:150px;height:150px;bottom:2%;left:0;z-index:2;transform:rotate(-4deg);}
+.collage-2:hover, .collage-3:hover{transform:scale(1.05) rotate(0deg);}
+.collage-caption{font-family:var(--script);font-size:1.35rem;color:var(--gold);text-align:center;margin-top:24px;max-width:36ch;margin-inline:auto;}
+@media(max-width:900px){
+  .para-quem-grid{grid-template-columns:1fr;}
+  .collage{height:300px;margin-top:10px;}
+}
+@media(max-width:480px){
+  .collage{height:320px;max-width:320px;}
+  .collage-1{width:200px;height:200px;}
+  .collage-2{width:130px;height:130px;}
+  .collage-3{width:120px;height:120px;}
+}
+
+/* ---------- metodo ---------- */
+.metodo{max-width:1200px;margin:0 auto;}
+.metodo-intro{max-width:64ch;font-size:1.08rem;color:var(--green-soft);margin-bottom:50px;}
+.metodo-intro strong{color:var(--pink-hot2);}
+
+.timeline{position:relative;padding-left:4px;margin-bottom:90px;}
+.timeline-line{
+  position:absolute;left:9px;top:6px;bottom:6px;width:4px;background:rgba(31,74,50,.15);border-radius:4px;
+}
+.timeline-fill{
+  position:absolute;left:0;top:0;width:100%;height:0%;
+  background:linear-gradient(var(--pink-hot), var(--gold));
+  border-radius:4px;transition:height .1s linear;
+}
+.timeline-items{display:flex;flex-direction:column;gap:26px;}
+.t-item{display:flex;align-items:center;gap:22px;padding-left:2px;}
+.t-dot{
+  width:22px;height:22px;border-radius:50%;background:var(--white);border:4px solid var(--pink-bg2);
+  flex:none;transition:border-color .3s ease, transform .3s ease;
+}
+.t-item.active .t-dot{border-color:var(--pink-hot);transform:scale(1.15);}
+.t-item p{margin:0;font-size:1.05rem;font-weight:600;color:var(--green-soft);}
+.t-item.active p{color:var(--pink-hot2);}
+
+.material-block{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center;
+  background:var(--pink-bg);border-radius:var(--radius);padding:52px;
+}
+.h3-tag{color:var(--pink-hot2);font-size:1.5rem;margin-bottom:14px;}
+.material-tabs{display:flex;gap:10px;margin:22px 0 16px;}
+.tab-btn{
+  padding:10px 18px;border-radius:999px;border:2px solid var(--pink-hot2);background:transparent;
+  font-family:var(--body);font-weight:700;color:var(--pink-hot2);cursor:pointer;transition:.25s;
+}
+.tab-btn.active{background:var(--pink-hot2);color:var(--white);}
+.tab-panel{display:none;color:var(--ink);}
+.tab-panel.active{display:block;}
+.material-media{display:flex;justify-content:center;}
+.books-row{display:flex;justify-content:center;align-items:flex-end;position:relative;padding:10px 0;}
+.book-cover{
+  width:122px;aspect-ratio:2/3;border-radius:6px 14px 14px 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:14px;text-align:center;color:rgba(255,255,255,.92);
+  box-shadow:0 18px 30px rgba(0,0,0,.25);
+  border:1.5px dashed rgba(255,255,255,.35);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.book-cover svg{width:22px;height:22px;opacity:.8;flex:none;}
+.book-cover span{font-size:.7rem;font-weight:700;letter-spacing:.2px;line-height:1.35;}
+.book-cover--a{background:linear-gradient(155deg,var(--green-soft),var(--green-deep));transform:rotate(-7deg) translateX(16px);z-index:1;}
+.book-cover--b{background:linear-gradient(155deg,var(--pink-hot2),var(--magenta));z-index:3;}
+.book-cover--c{background:linear-gradient(155deg,var(--gold),#b5872e);transform:rotate(7deg) translateX(-16px);z-index:1;}
+.book-cover--a:hover{transform:rotate(-7deg) translate(16px,-10px) scale(1.05);box-shadow:0 24px 36px rgba(0,0,0,.3);}
+.book-cover--b:hover{transform:translateY(-14px) scale(1.05);box-shadow:0 24px 36px rgba(0,0,0,.3);}
+.book-cover--c:hover{transform:rotate(7deg) translate(-16px,-10px) scale(1.05);box-shadow:0 24px 36px rgba(0,0,0,.3);}
+@media(max-width:400px){.book-cover{width:100px;}}
+@media(max-width:900px){.material-block{grid-template-columns:1fr;padding:32px;} .material-media{order:-1;}}
+
+/* ---------- modalidades ---------- */
+.modalidades{background:var(--green);color:var(--white);}
+.modalidades .h2-bubble, .metodo .h2-bubble, .sobre .h2-bubble, .depoimentos .h2-bubble, .planos .h2-bubble, .diferenciais .h2-bubble, .faq .h2-bubble{max-width:1200px;margin-inline:auto;display:block;}
+
+/* ---------- diferenciais ---------- */
+.diferenciais{max-width:1200px;margin:0 auto;}
+.dif-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.dif-card{background:var(--white);border-radius:22px;padding:30px 24px;box-shadow:0 16px 34px rgba(0,0,0,.07);transition:transform .3s ease, box-shadow .3s ease;}
+.dif-card:hover{transform:translateY(-8px);box-shadow:0 22px 40px rgba(0,0,0,.11);}
+.dif-icon{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:var(--pink-bg);color:var(--pink-hot);margin-bottom:16px;flex:none;}
+.dif-icon svg{width:24px;height:24px;}
+.dif-card h4{color:var(--green-deep);font-size:1.08rem;margin-bottom:8px;}
+.dif-card p{color:var(--ink);font-size:.93rem;margin:0;}
+@media(max-width:940px){.dif-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.dif-grid{grid-template-columns:1fr;}}
+
+/* ---------- faq ---------- */
+.faq{max-width:900px;margin:0 auto;}
+.faq-list{display:flex;flex-direction:column;gap:14px;}
+.faq-item{background:var(--white);border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.06);overflow:hidden;}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 24px;background:none;border:none;text-align:left;cursor:pointer;
+  font-family:var(--serif-display);font-weight:600;font-size:1.02rem;color:var(--green-deep);
+}
+.faq-plus{flex:none;font-size:1.5rem;color:var(--pink-hot);transition:transform .3s ease;line-height:1;}
+.faq-item.open .faq-plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{padding:0 24px 20px;margin:0;color:var(--ink);font-size:.96rem;max-width:70ch;}
+.faq-item.open .faq-a{max-height:260px;}
+@media(max-width:600px){
+  .faq-q{padding:16px 18px;font-size:.96rem;}
+  .faq-a p{padding:0 18px 16px;}
+}
+.cards-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+}
+.mod-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;padding:32px 26px;
+  transition:transform .3s ease, background .3s ease;
+}
+.mod-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.11);}
+.mod-icon{font-size:1.6rem;display:inline-block;line-height:0;color:var(--pink-hot);}
+.mod-icon svg{width:34px;height:34px;display:block;}
+.mod-card h4{color:var(--pink-hot);margin:14px 0 10px;font-size:1.2rem;}
+.mod-card p{color:rgba(255,255,255,.78);font-size:.96rem;margin:0;}
+@media(max-width:940px){.cards-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.cards-grid{grid-template-columns:1fr;}}
+
+/* ---------- depoimentos ---------- */
+.depoimentos{max-width:1200px;margin:0 auto;}
+.chats{display:flex;flex-direction:column;gap:26px;max-width:760px;margin:0 auto;}
+.chat-bubble{
+  padding:18px 22px;border-radius:20px;font-size:.98rem;position:relative;
+  opacity:0;transform:translateY(16px) scale(.98);
+  transition:opacity .5s ease, transform .5s ease;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+.chat-bubble.in-view{opacity:1;transform:translateY(0) scale(1);}
+.chat-left{background:var(--white);border-bottom-left-radius:4px;align-self:flex-start;max-width:88%;}
+.chat-right{background:var(--pink-hot);color:var(--white);border-bottom-right-radius:4px;align-self:flex-end;max-width:88%;}
+.chat-wide{max-width:100%;background:var(--green-deep);color:var(--white);align-self:center;}
+.chat-time{display:block;text-align:right;font-size:.75rem;opacity:.55;margin-top:6px;}
+
+/* ---------- planos ---------- */
+.planos{background:var(--pink-bg);}
+.planos-sub{max-width:1200px;margin:0 auto 30px;color:var(--green-soft);font-size:1.02rem;}
+.plan-toggle{
+  max-width:1200px;margin:0 auto 40px;display:flex;gap:10px;
+}
+.toggle-btn{
+  padding:12px 24px;border-radius:999px;border:2px solid var(--green-deep);background:transparent;
+  font-family:var(--body);font-weight:700;color:var(--green-deep);cursor:pointer;transition:.25s;
+}
+.toggle-btn.active{background:var(--green-deep);color:var(--white);}
+.plans-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+}
+.plan-card{
+  background:var(--white);border-radius:22px;padding:30px 24px;text-align:left;
+  box-shadow:0 16px 34px rgba(0,0,0,.08);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.plan-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(0,0,0,.12);}
+.plan-card h4{color:var(--pink-hot2);font-size:1.15rem;margin-bottom:6px;}
+.plan-freq{color:var(--green-soft);font-weight:600;font-size:.92rem;margin-bottom:16px;}
+.plan-price{color:var(--ink);display:flex;align-items:baseline;gap:4px;margin:0;}
+.plan-price .price-num{font-family:var(--serif-display);font-size:2.1rem;font-weight:600;color:var(--green-deep);transition:opacity .15s ease;}
+.material-price{
+  max-width:1200px;margin:50px auto 0;
+  background:var(--white);border-radius:20px;padding:26px 30px;
+}
+.material-price h4{color:var(--pink-hot2);margin-bottom:12px;}
+.material-price-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,.1);font-weight:600;}
+.material-price-row:last-child{border:none;}
+@media(max-width:940px){.plans-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.plans-grid{grid-template-columns:1fr;}}
+
+/* ---------- cta ---------- */
+.cta-final{
+  background:radial-gradient(120% 140% at 50% 0%, var(--pink-hot2), var(--magenta) 60%, #8a0060 100%);
+  text-align:center;color:var(--white);padding:130px 32px;
+}
+.cta-eyebrow{font-family:var(--script);font-size:1.6rem;color:var(--gold);margin-bottom:6px;}
+.cta-title{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:600;margin-bottom:34px;line-height:1.15;}
+.cta-note{margin-top:16px;font-size:.82rem;opacity:.65;}
+
+/* ---------- footer ---------- */
+.footer{
+  background:var(--green-deep);color:rgba(255,255,255,.6);
+  text-align:center;padding:46px 32px 36px;font-size:.9rem;
+}
+.footer-logo{display:block;margin-bottom:10px;font-size:1.3rem;}
+.footer-links{display:flex;justify-content:center;gap:22px;margin:16px 0;flex-wrap:wrap;}
+.footer-links a{font-weight:700;color:var(--pink-bg);transition:color .2s ease;}
+.footer-links a:hover{color:var(--gold);}
+.footer-note{font-size:.78rem;opacity:.6;margin-top:8px;}
+
+/* ---------- reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+[data-reveal].in-view{opacity:1;transform:translateY(0);}
+
+/* ---------- mobile tightening ---------- */
+.material-tabs, .plan-toggle{flex-wrap:wrap;}
+@media(max-width:760px){
+  .section{padding:78px 22px;}
+  .cta-final{padding:90px 22px;}
+  .h2-bubble{-webkit-text-stroke-width:6px;margin-bottom:26px;}
+  .footer{padding:40px 22px 30px;}
+}
+@media(max-width:520px){
+  .hero{padding:120px 20px 64px;}
+  .section{padding:60px 18px;}
+  .cta-final{padding:72px 18px;}
+  .h2-bubble{-webkit-text-stroke-width:5px;font-size:clamp(1.6rem,7vw,2rem);margin-bottom:22px;}
+  .cta-title{font-size:clamp(1.7rem,7.5vw,2.4rem);}
+  .hero-actions{flex-direction:column;align-items:stretch;}
+  .hero-actions .btn{width:100%;}
+  .btn{padding:14px 22px;}
+  .material-block{padding:26px 20px;}
+  .footer-links{gap:16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <span class="nav-logo-crown">♛</span>
+      <span class="nav-logo-text">Fearless<span class="nav-logo-sub">ENGLISH</span></span>
+      <span class="nav-logo-script">by Mica</span>
+    </a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#metodo">Método</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+    <a href="#cta" class="nav-cta">Quero começar</a>
+    <button class="nav-burger" id="navBurger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre">Sobre</a>
+  <a href="#para-quem">Para quem</a>
+  <a href="#metodo">Método</a>
+  <a href="#modalidades">Modalidades</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#planos">Planos</a>
+  <a href="#faq">Dúvidas</a>
+  <a href="#cta" class="btn btn-primary nav-cta">Quero começar</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow-hand">10 anos ensinando inglês com leveza</p>
+      <h1 class="hero-title">
+        A vida que você quer viver<br>
+        também pode acontecer <span class="hero-underline">em inglês</span>
+      </h1>
+      <p class="hero-rotator-wrap">
+        Talvez seja <span class="rotator" id="rotator"></span>
+      </p>
+      <p class="hero-sub">O inglês pode fazer parte de tudo isso — e você não precisa chegar sabendo.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn btn-primary">Quero ser sua aluna</a>
+        <a href="#sobre" class="btn btn-ghost">Conhecer o método ↓</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hero-arch ph ph--warm" id="heroArch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+        <span>Foto: Mica em Londres, em frente ao Big Ben</span>
+      </div>
+      <div class="sticker sticker-1">professora há +10 anos</div>
+      <div class="sticker sticker-2">material 100% autoral</div>
+    </div>
+  </div>
+  <a href="#sobre" class="scroll-cue" aria-label="Rolar para baixo"><span></span></a>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" id="marquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-set">
+      <span>APRENDA COM LEVEZA</span><span class="dot">✦</span>
+      <span>SEM JULGAMENTOS</span><span class="dot">✦</span>
+      <span>NO SEU RITMO</span><span class="dot">✦</span>
+      <span>COM CONFIANÇA</span><span class="dot">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="section sobre" id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-media" data-reveal>
+      <div class="polaroid">
+        <div class="polaroid-photo ph ph--soft">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Foto: livro English Grammar in Use e café da manhã</span>
+        </div>
+        <span class="tape tape-1"></span>
+      </div>
+    </div>
+    <div class="sobre-text">
+      <h2 class="h2-bubble">Sobre a Fearless English</h2>
+      <p>A Fearless English nasceu para ajudar mulheres e adolescentes a aprenderem inglês de forma leve, prática e sem medo de se comunicar.</p>
+      <p>Mais do que ensinar regras, o objetivo é construir confiança, independência e segurança para que o inglês deixe de parecer uma barreira e passe a fazer parte da vida real.</p>
+      <ul class="no-need-list">
+        <li>Aqui, a aluna não precisa chegar sabendo.</li>
+        <li>Não precisa ter a pronúncia perfeita.</li>
+        <li>Não precisa sentir vergonha por ter esquecido o que estudou.</li>
+      </ul>
+      <p class="emphasis">Ela só precisa estar disposta a começar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="section diferenciais" id="diferenciais" data-reveal>
+  <h2 class="h2-bubble">O que muda com a Fearless</h2>
+  <div class="dif-grid">
+    <div class="dif-card">
+      <span class="dif-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.9C.8 8.6 2.3 5 6 5c2 0 3.3 1 4 2.2C10.7 6 12 5 14 5c3.7 0 5.2 3.6 3.5 7.1C15 16.65 12 21 12 21z"/></svg></span>
+      <h4>Sem julgamento</h4>
+      <p>Errar faz parte de aprender. Você pratica em um ambiente acolhedor, no seu tempo, sem comparação com ninguém.</p>
+    </div>
+    <div class="dif-card">
+      <span class="dif-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+      <h4>Material 100% autoral</h4>
+      <p>Conteúdo desenvolvido pela própria Teacher Mica ao longo de mais de 10 anos de sala de aula, organizado por etapas.</p>
+    </div>
+    <div class="dif-card">
+      <span class="dif-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <h4>No seu ritmo</h4>
+      <p>Aprendizado progressivo, com revisão constante para não acumular lacunas — sem pressa e sem atropelos.</p>
+    </div>
+    <div class="dif-card">
+      <span class="dif-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5c-3.5 0-6.5 2.6-6.5 6.5 0 3.3 2.3 5.3 3.3 6.6.6.8 1 1.5 1.1 2.4h4.2c.1-.9.5-1.6 1.1-2.4 1-1.3 3.3-3.3 3.3-6.6 0-3.9-3-6.5-6.5-6.5z"/><path d="M9.7 21h4.6"/></svg></span>
+      <h4>Acompanhamento contínuo</h4>
+      <p>Cada aluna é acompanhada de perto durante sua evolução, com ajustes de percurso conforme a necessidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="section para-quem" id="para-quem">
+  <div class="para-quem-grid">
+    <div class="para-quem-text">
+      <h2 class="h2-bubble h2-bubble-light">Para quem é a Fearless?</h2>
+      <p class="lead">A Fearless foi pensada para mulheres e meninas em diferentes momentos da jornada com o inglês — é bem provável que você se identifique com mais de um grupo.</p>
+      <div id="checkList">
+        <div class="pq-group">
+          <p class="pq-group-title">Está começando (ou recomeçando)</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>quer começar a aprender inglês do zero</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>estudou no passado e deseja recomeçar sem julgamento</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>entende algumas coisas, mas trava na hora de falar</span></li>
+          </ul>
+        </div>
+        <div class="pq-group">
+          <p class="pq-group-title">Já tem alguma relação com o idioma</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>gosta de música, filmes, séries e cultura pop</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>já fala inglês e quer continuar praticando e evoluindo</span></li>
+          </ul>
+        </div>
+        <div class="pq-group">
+          <p class="pq-group-title">Tem um objetivo maior em mente</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>sonha em viajar para fora com mais autonomia</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>quer melhorar suas oportunidades profissionais</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg><span>deseja se sentir mais independente</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="para-quem-media">
+      <div class="collage">
+        <div class="collage-img collage-1 ph ph--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg><span>Aluna · castelo da Disney</span></div>
+        <div class="collage-img collage-2 ph ph--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg><span>Aluna · show internacional</span></div>
+        <div class="collage-img collage-3 ph ph--warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg><span>Aluna · entrevista em inglês</span></div>
+      </div>
+      <p class="collage-caption">Para quem sonha com uma vida cheia de viagens, liberdade, cafés, experiências novas e um toque de comédia romântica dos anos 1990 e 2000.</p>
+    </div>
+  </div>
+</section>
+
+<!-- METODO -->
+<section class="section metodo" id="metodo">
+  <h2 class="h2-bubble">Como é aprender na Fearless?</h2>
+  <p class="metodo-intro"><strong>Leve não significa sem estrutura.</strong> Na Fearless, o aprendizado acontece de forma progressiva e organizada, mas sem transformar o inglês em algo pesado ou distante.</p>
+
+  <div class="timeline" id="timeline">
+    <div class="timeline-line"><div class="timeline-fill" id="timelineFill"></div></div>
+    <div class="timeline-items">
+      <div class="t-item"><span class="t-dot"></span><p>constrói uma base sólida desde o início</p></div>
+      <div class="t-item"><span class="t-dot"></span><p>compreende a gramática de forma clara</p></div>
+      <div class="t-item"><span class="t-dot"></span><p>aprende vocabulário aplicável à vida real</p></div>
+      <div class="t-item"><span class="t-dot"></span><p>pratica fala, escuta, leitura e escrita</p></div>
+      <div class="t-item"><span class="t-dot"></span><p>revisa os conteúdos para não acumular lacunas</p></div>
+      <div class="t-item"><span class="t-dot"></span><p>recebe acompanhamento durante sua evolução</p></div>
+      <div class="t-item"><span class="t-dot"></span><p>desenvolve confiança para utilizar aquilo que aprende</p></div>
+    </div>
+  </div>
+
+  <div class="material-block">
+    <div class="material-text">
+      <h3 class="h3-tag">Material Autoral</h3>
+      <p>A Fearless English utiliza material próprio, desenvolvido a partir de mais de 10 anos de experiência em sala de aula com crianças, adolescentes e adultos.</p>
+      <p>O conteúdo foi organizado de forma progressiva, respeitando as necessidades de cada faixa etária e de cada etapa do aprendizado.</p>
+      <div class="material-tabs">
+        <button class="tab-btn active" data-tab="teens">🧸 Adolescentes</button>
+        <button class="tab-btn" data-tab="adults">🎓 Adultos</button>
+      </div>
+      <div class="tab-panel active" data-panel="teens">Conteúdos leves, visuais e próximos à realidade dos alunos, com foco na construção de uma base sólida, ampliação de vocabulário e desenvolvimento da comunicação.</div>
+      <div class="tab-panel" data-panel="adults">Uma base estruturada, explicações claras e aplicação prática do inglês em situações do cotidiano, permitindo que o aluno compreenda o idioma e não apenas memorize regras.</div>
+    </div>
+    <div class="material-media">
+      <div class="books-row">
+        <div class="book-cover book-cover--a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2-1 5-1 8 .5 3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13"/></svg><span>Capa: Livro 1</span></div>
+        <div class="book-cover book-cover--b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2-1 5-1 8 .5 3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13"/></svg><span>Capa: Livro 2</span></div>
+        <div class="book-cover book-cover--c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2-1 5-1 8 .5 3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13"/></svg><span>Capa: Livro 3</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODALIDADES -->
+<section class="section modalidades" id="modalidades">
+  <h2 class="h2-bubble h2-bubble-light">Modalidades</h2>
+  <div class="cards-grid">
+    <div class="mod-card">
+      <span class="mod-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span>
+      <h4>Aulas individuais</h4>
+      <p>Para quem busca acompanhamento personalizado, atenção exclusiva e um aprendizado adaptado às próprias necessidades.</p>
+    </div>
+    <div class="mod-card">
+      <span class="mod-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.6"/><path d="M2.5 20c0-3.6 2.7-6.4 6-6.4s6 2.8 6 6.4"/><path d="M14.2 14c2.8.3 4.8 2.8 4.8 6"/></svg></span>
+      <h4>Aulas em dupla</h4>
+      <p>Para duas pessoas do mesmo nível que querem aprender juntas, trocar experiências e praticar a comunicação durante as aulas.</p>
+    </div>
+    <div class="mod-card">
+      <span class="mod-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="2.6"/><circle cx="17" cy="8" r="2.6"/><circle cx="12" cy="9.5" r="2.8" fill="currentColor" stroke="none" opacity=".25"/><path d="M2 20c0-3.3 2.2-5.8 5-5.8s5 2.5 5 5.8"/><path d="M12 20c0-3.3 2.2-5.8 5-5.8s5 2.5 5 5.8"/></svg></span>
+      <h4>Aulas em grupo</h4>
+      <p>Turmas reduzidas, com três a quatro alunos do mesmo nível, criando um ambiente acolhedor para aprender, participar e se comunicar.</p>
+    </div>
+    <div class="mod-card">
+      <span class="mod-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H10l-4.5 3.5V16H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7 9.5h9M7 12.5h6"/></svg></span>
+      <h4>Conversação</h4>
+      <p>Para alunos que já possuem uma base e querem continuar praticando o idioma por meio de temas atuais, situações cotidianas e cultura pop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section depoimentos" id="depoimentos">
+  <h2 class="h2-bubble">Depoimentos de alunas</h2>
+  <div class="chats" id="chats">
+    <div class="chat-bubble chat-left">
+      <p>Hello Teacher! Claro, quer dizer, of course! 😄</p>
+      <p>Nesse quase um ano, pude notar uma grande evolução principalmente por parte da Rafa que tinha zero conhecimento do idioma e achei fundamental essa retomada pra mim, rever e lembrar de algo que não faz parte do nosso dia a dia é bem difícil, mas com as aulas flui, vejo que temos liberdade nas aulas em ditar o nosso ritmo o que deixa tudo mais confortável. Queria muito poder ter disponibilidade de intensificar as aulas e cursar mais vezes na semana, mas por hora, tem sido muito bom!!!</p>
+      <span class="chat-time">19:41</span>
+    </div>
+    <div class="chat-bubble chat-right">
+      <p>A professora Mica tem feito um excelente trabalho. Percebo um avanço muito grande da minha filha, principalmente no diálogo em inglês. Ela está mais segura, participativa e confiante para começar a falar, sem medo de errar.</p>
+      <p>Sou muito grata pela dedicação e pelo incentivo que ela proporciona em cada aula.</p>
+      <span class="chat-time">08:52</span>
+    </div>
+    <div class="chat-bubble chat-left chat-wide">
+      <p>Faço aula de inglês com a Teacher Mica há pelo menos 3 anos e as aulas são incríveis. Além da metodologia e materiais próprios, a Mica é uma pessoa maravilhosa. A aula é meu momento de distração e qualidade de vida.</p>
+      <span class="chat-time">Editada · 10:05</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section planos" id="planos">
+  <h2 class="h2-bubble h2-bubble-light">Planos e investimento</h2>
+  <p class="planos-sub">Os valores abaixo correspondem ao investimento mensal nas aulas do Fearless English.</p>
+
+  <div class="plan-toggle">
+    <button class="toggle-btn active" data-term="trimestral">Trimestral</button>
+    <button class="toggle-btn" data-term="semestral">Semestral</button>
+  </div>
+
+  <div class="plans-grid" id="plansGrid">
+    <div class="plan-card" data-tri="470" data-sem="430">
+      <h4>Individual</h4>
+      <p class="plan-freq">1x por semana</p>
+      <p class="plan-price"><span>R$</span><span class="price-num">470</span><span>/mês</span></p>
+    </div>
+    <div class="plan-card" data-tri="650" data-sem="600">
+      <h4>Individual</h4>
+      <p class="plan-freq">2x por semana</p>
+      <p class="plan-price"><span>R$</span><span class="price-num">650</span><span>/mês</span></p>
+    </div>
+    <div class="plan-card" data-tri="250" data-sem="250" data-fixed="true">
+      <h4>Dupla</h4>
+      <p class="plan-freq">1x por semana · Semestral</p>
+      <p class="plan-price"><span>R$</span><span class="price-num">250</span><span>/mês por aluna</span></p>
+    </div>
+    <div class="plan-card" data-tri="160" data-sem="160" data-fixed="true">
+      <h4>Turma (3 a 4 alunas)</h4>
+      <p class="plan-freq">1x por semana · Semestral</p>
+      <p class="plan-price"><span>R$</span><span class="price-num">160</span><span>/mês por aluna</span></p>
+    </div>
+  </div>
+
+  <div class="material-price">
+    <h4>Material didático</h4>
+    <div class="material-price-row"><span>Adults Beginner</span><span>R$ 150,00</span></div>
+    <div class="material-price-row"><span>Teens</span><span>R$ 150,00</span></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq" data-reveal>
+  <h2 class="h2-bubble h2-bubble-light">Perguntas frequentes</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">Preciso já saber alguma coisa de inglês para começar?<span class="faq-plus">+</span></button>
+      <div class="faq-a"><p>Não. Você pode começar do absoluto zero — as aulas individuais e em dupla são adaptadas ao seu ponto de partida, sem exigir nenhum conhecimento prévio.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Sou adulta e nunca aprendi inglês. Ainda dá tempo?<span class="faq-plus">+</span></button>
+      <div class="faq-a"><p>Sim! Muitas alunas começam adultas. O material respeita o ritmo de cada fase da vida, sem comparação com outras alunas.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Preciso ter pronúncia perfeita para as aulas de conversação?<span class="faq-plus">+</span></button>
+      <div class="faq-a"><p>Não. As aulas de conversação são para quem já tem uma base e quer praticar — o objetivo é se comunicar, não ser perfeita.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Qual a diferença entre os planos trimestral e semestral?<span class="faq-plus">+</span></button>
+      <div class="faq-a"><p>O plano semestral tem valor mensal um pouco menor; o trimestral dá mais flexibilidade de curto prazo. Você escolhe o que faz mais sentido pra sua rotina.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">O material didático está incluso na mensalidade?<span class="faq-plus">+</span></button>
+      <div class="faq-a"><p>Não, o material é cobrado à parte (veja os valores na seção de planos) e acompanha você por várias etapas do curso.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Quantas alunas ficam em uma turma?<span class="faq-plus">+</span></button>
+      <div class="faq-a"><p>As turmas em grupo têm de 3 a 4 alunas do mesmo nível, para manter o ambiente próximo e todo mundo com espaço pra praticar.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Como faço para começar?<span class="faq-plus">+</span></button>
+      <div class="faq-a"><p>Basta preencher o formulário na seção "Como faço pra ser sua aluna?" logo abaixo. A Teacher Mica entra em contato pra entender seu momento e organizar as aulas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-final" id="cta">
+  <p class="cta-eyebrow">vamos começar?</p>
+  <h2 class="cta-title">Como faço para<br>ser sua aluna?</h2>
+  <a href="#" class="btn btn-white">Preencher formulário</a>
+  <p class="cta-note">* link do formulário a ser adicionado</p>
+</section>
+
+<footer class="footer">
+  <span class="nav-logo-text footer-logo">Fearless<span class="nav-logo-sub">ENGLISH</span></span>
+  <p>por Micaellen de Melo · Professora de Inglês</p>
+  <div class="footer-links">
+    <a href="#" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p class="footer-note">* links de Instagram e WhatsApp a serem adicionados</p>
+</footer>
+
+<script>
+// ---- marquee: build exactly enough sets to cover the viewport twice ----
+// This is what fixes the old bug: a fixed 2x-duplicated track could be
+// narrower than the screen on wide monitors, so the loop showed a blank
+// gap and then "teleported". Measuring the real width and duplicating
+// dynamically means the seam is always covered, at any screen size.
+(function(){
+  const track = document.getElementById('marqueeTrack');
+  const container = document.getElementById('marquee');
+  if(!track || !container) return;
+  const phrases = ['APRENDA COM LEVEZA','SEM JULGAMENTOS','NO SEU RITMO','COM CONFIANÇA'];
+  const PX_PER_SECOND = 70;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function buildSet(){
+    const set = document.createElement('div');
+    set.className = 'marquee-set';
+    phrases.forEach(p=>{
+      const span = document.createElement('span');
+      span.textContent = p;
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.textContent = '✦';
+      set.appendChild(span);
+      set.appendChild(dot);
+    });
+    return set;
+  }
+
+  function layout(){
+    track.style.animation = 'none';
+    track.innerHTML = '';
+    const probe = buildSet();
+    track.appendChild(probe);
+    const setWidth = probe.getBoundingClientRect().width || 1;
+    const viewWidth = container.getBoundingClientRect().width;
+    const setsNeeded = Math.max(1, Math.ceil(viewWidth / setWidth));
+    track.innerHTML = '';
+    for(let i = 0; i < setsNeeded * 2; i++){
+      track.appendChild(buildSet());
+    }
+    if(!reduceMotion){
+      const duration = (setsNeeded * setWidth) / PX_PER_SECOND;
+      track.style.animation = `marquee ${duration}s linear infinite`;
+    }
+  }
+
+  layout();
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 200);
+  });
+})();
+
+// ---- mobile menu ----
+(function(){
+  const burger = document.getElementById('navBurger');
+  const menu = document.getElementById('mobileMenu');
+  if(!burger || !menu) return;
+  function closeMenu(){
+    burger.classList.remove('active');
+    menu.classList.remove('active');
+    burger.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
+  }
+  burger.addEventListener('click', ()=>{
+    const willOpen = !menu.classList.contains('active');
+    burger.classList.toggle('active', willOpen);
+    menu.classList.toggle('active', willOpen);
+    burger.setAttribute('aria-expanded', String(willOpen));
+    document.body.classList.toggle('menu-open', willOpen);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => { if(window.innerWidth > 880) closeMenu(); });
+})();
+
+// ---- progress bar + nav shrink ----
+const progressBar = document.getElementById('progressBar');
+const nav = document.getElementById('nav');
+function onScroll(){
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressBar.style.width = scrolled + '%';
+  nav.classList.toggle('scrolled', h.scrollTop > 40);
+}
+document.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// ---- hero parallax ----
+const heroArch = document.getElementById('heroArch');
+if (heroArch && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight){
+      heroArch.style.transform = `translateY(${y*0.15}px) scale(${1 + y*0.0002})`;
+    }
+  }, {passive:true});
+}
+
+// ---- hero rotator ----
+const phrases = [
+  'viajar sem depender de outra pessoa para se comunicar',
+  'assistir séries sem precisar acompanhar cada palavra da legenda',
+  'entender entrevistas dos seus artistas preferidos',
+  'cantar uma música sabendo exatamente o que ela significa',
+  'conquistar novas oportunidades profissionais'
+];
+const rotatorEl = document.getElementById('rotator');
+let pIndex = 0, charIndex = 0, deleting = false;
+function typeLoop(){
+  const current = phrases[pIndex];
+  if (!deleting){
+    charIndex++;
+    rotatorEl.textContent = current.slice(0, charIndex);
+    if (charIndex === current.length){
+      deleting = true;
+      setTimeout(typeLoop, 1800);
+      return;
+    }
+  } else {
+    charIndex--;
+    rotatorEl.textContent = current.slice(0, charIndex);
+    if (charIndex === 0){
+      deleting = false;
+      pIndex = (pIndex + 1) % phrases.length;
+    }
+  }
+  setTimeout(typeLoop, deleting ? 22 : 34);
+}
+typeLoop();
+
+// ---- generic reveal ----
+const revealEls = document.querySelectorAll('[data-reveal]');
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); revealObserver.unobserve(e.target);} });
+},{threshold:.08, rootMargin:'0px 0px -8% 0px'});
+revealEls.forEach(el=>revealObserver.observe(el));
+
+// ---- checklist sequential draw ----
+const checkItems = document.querySelectorAll('#checkList li');
+const checkObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      checkItems.forEach((li, i)=> setTimeout(()=>li.classList.add('checked'), i*150));
+      checkObserver.disconnect();
+    }
+  });
+},{threshold:.3});
+if(checkItems.length) checkObserver.observe(document.getElementById('checkList'));
+
+// ---- timeline scroll fill ----
+const timeline = document.getElementById('timeline');
+const timelineFill = document.getElementById('timelineFill');
+const tItems = document.querySelectorAll('.t-item');
+function updateTimeline(){
+  if(!timeline) return;
+  const rect = timeline.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const total = rect.height;
+  let progressed = (vh*0.75 - rect.top);
+  let pct = Math.max(0, Math.min(1, progressed/total));
+  timelineFill.style.height = (pct*100)+'%';
+  const activeCount = Math.round(pct * tItems.length);
+  tItems.forEach((item,i)=> item.classList.toggle('active', i < activeCount));
+}
+document.addEventListener('scroll', updateTimeline, {passive:true});
+window.addEventListener('resize', updateTimeline);
+updateTimeline();
+
+// ---- material tabs ----
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+  });
+});
+
+// ---- chat bubbles sequential reveal ----
+const chatBubbles = document.querySelectorAll('.chat-bubble');
+const chatObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      chatBubbles.forEach((b,i)=> setTimeout(()=>b.classList.add('in-view'), i*220));
+      chatObserver.disconnect();
+    }
+  });
+},{threshold:.15});
+if(chatBubbles.length) chatObserver.observe(document.getElementById('chats'));
+
+// ---- plans toggle ----
+document.querySelectorAll('.toggle-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const term = btn.dataset.term;
+    document.querySelectorAll('.plan-card').forEach(card=>{
+      const val = term === 'trimestral' ? card.dataset.tri : card.dataset.sem;
+      const numEl = card.querySelector('.price-num');
+      numEl.style.opacity = 0;
+      setTimeout(()=>{ numEl.textContent = val; numEl.style.opacity = 1; }, 120);
+    });
+  });
+});
+
+// ---- faq accordion ----
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// ---- reveal-on-scroll for section media (single mechanism reused, not spammed) ----
+document.querySelectorAll('.polaroid, .collage, .cards-grid, .plans-grid, .dif-grid, .faq-list').forEach(el=>{
+  el.setAttribute('data-reveal','');
+  revealObserver.observe(el);
+});
+
+</script>
+</body>
+</html>
