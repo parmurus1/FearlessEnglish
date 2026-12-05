@@ -53,6 +53,14 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
 
     {dadosEstruturados && <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />}
+
+    <!-- Liga as animações de rolagem antes da primeira pintura (evita piscar).
+         Não liga se a pessoa pediu menos movimento no sistema. -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('animar');
+      }
+    </script>
   </head>
   <body>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
@@ -61,6 +69,47 @@ const ogUrl = new URL(og.src, Astro.site);
       <slot />
     </main>
     <Footer />
+
+    <script is:inline>
+      (function () {
+        var raiz = document.documentElement;
+        if (!raiz.classList.contains('animar')) return;
+
+        var alvos = [];
+        document.querySelectorAll('[data-revelar], .secao--faixa').forEach(function (el) {
+          alvos.push(el);
+        });
+        document.querySelectorAll('[data-revelar-grupo]').forEach(function (grupo) {
+          var i = 0;
+          Array.prototype.forEach.call(grupo.children, function (filho) {
+            if (filho.hasAttribute('data-revelar-grupo')) return;
+            filho.style.setProperty('--i', String(Math.min(i++, 8)));
+            alvos.push(filho);
+          });
+        });
+
+        var observador = new IntersectionObserver(
+          function (entradas) {
+            entradas.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.classList.add('visivel');
+              observador.unobserve(e.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
+        alvos.forEach(function (el) {
+          observador.observe(el);
+        });
+
+        // Segurança: se algo falhar, nada fica invisível para sempre
+        setTimeout(function () {
+          alvos.forEach(function (el) {
+            if (el.getBoundingClientRect().top < innerHeight) el.classList.add('visivel');
+          });
+        }, 2500);
+      })();
+    </script>
 
     <!-- Recorte orgânico das fotos (formato da capa da proposta comercial) -->
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">

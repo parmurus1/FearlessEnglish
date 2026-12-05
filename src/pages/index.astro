@@ -61,11 +61,10 @@ const dadosEstruturados = {
 
   <!-- TALVEZ SEJA... -->
   <section class="secao sonhos" aria-labelledby="titulo-sonhos">
-    <span class="ponto" style="right: 10%; top: 3.5rem" aria-hidden="true"></span>
-    <div class="conteiner sonhos-grade">
+    <div data-revelar-grupo class="conteiner sonhos-grade">
       <h2 class="titulo" id="titulo-sonhos">Talvez seja…</h2>
       <div>
-        <ul class="sonhos-lista">
+        <ul data-revelar-grupo class="sonhos-lista">
           {SONHOS.map((s) => <li>{s}</li>)}
         </ul>
         <p class="sonhos-fecho">O inglês pode fazer parte de tudo isso. E você não precisa chegar sabendo.</p>
@@ -75,10 +74,10 @@ const dadosEstruturados = {
 
   <!-- PARA QUEM É — três caminhos -->
   <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-caminhos">
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h2 class="titulo" id="titulo-caminhos">Para quem é a Fearless</h2>
       <p class="introducao">Para mulheres e meninas em diferentes momentos da jornada com o inglês.</p>
-      <div class="caminhos">
+      <div data-revelar-grupo class="caminhos">
         {
           CAMINHOS.map((c) => (
             <div class="caminho">
@@ -101,7 +100,7 @@ const dadosEstruturados = {
 
   <!-- SOBRE A FEARLESS -->
   <section class="secao" aria-labelledby="titulo-sobre">
-    <div class="conteiner sobre-grade">
+    <div data-revelar-grupo class="conteiner sobre-grade">
       <figure class="polaroid">
         <Image
           src={fotoCafe}
@@ -130,10 +129,9 @@ const dadosEstruturados = {
 
   <!-- O QUE O CURSO INCLUI -->
   <section class="secao" aria-labelledby="titulo-inclui">
-    <span class="ponto" style="right: 9%; top: 4.5rem" aria-hidden="true"></span>
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h2 class="titulo" id="titulo-inclui">O que o curso inclui</h2>
-      <ul class="lista-itens">
+      <ul data-revelar-grupo class="lista-itens">
         {
           INCLUI.map((item) => (
             <li>
@@ -149,9 +147,9 @@ const dadosEstruturados = {
 
   <!-- MODALIDADES -->
   <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-modalidades">
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h2 class="titulo" id="titulo-modalidades">Modalidades</h2>
-      <div class="modalidades">
+      <div data-revelar-grupo class="modalidades">
         <div class="modalidade">
           <div>
             <span class="pilula pilula--vip">Aulas VIP</span>
@@ -252,6 +250,16 @@ const dadosEstruturados = {
     }
     .hero-foto .blob {
       animation: florescer 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    /* Depois de entrar, a foto flutua devagar, quase imperceptível */
+    .hero-foto {
+      animation: flutuar 7s ease-in-out 1.2s infinite;
+    }
+  }
+  @keyframes flutuar {
+    50% {
+      translate: 0 -10px;
+      rotate: -0.6deg;
     }
   }
   @keyframes subir {

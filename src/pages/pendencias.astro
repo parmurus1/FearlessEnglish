@@ -7,12 +7,12 @@ import { PENDENCIAS } from '../data/pendencias';
 
 <Base titulo="O que falta confirmar" descricao="Lista interna de pendências do site." semIndice>
   <section class="secao">
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h1 class="titulo">O que falta confirmar</h1>
       <p class="introducao">
         Estes itens aparecem no site com um selo amarelo. O site só pode ser publicado quando a lista estiver vazia.
       </p>
-      <ol class="pendencias">
+      <ol data-revelar-grupo class="pendencias">
         {
           PENDENCIAS.map((p) => (
             <li id={p.id}>

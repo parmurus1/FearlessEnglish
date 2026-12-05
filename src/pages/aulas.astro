@@ -13,7 +13,7 @@ const livros = ['Kids 1', 'Teens', 'Beginner 1', 'Beginner 2'];
   descricao="Aulas de inglês online e ao vivo pelo Google Meet, com material próprio, as quatro habilidades trabalhadas juntas e prática de conversação desde o início."
 >
   <section class="pagina-topo">
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h1 class="titulo">Como são as aulas</h1>
       <p class="introducao">
         Na Fearless, você não precisa aprender inglês correndo ou pulando etapas.
@@ -23,7 +23,7 @@ const livros = ['Kids 1', 'Teens', 'Beginner 1', 'Beginner 2'];
 
   <!-- ABORDAGEM -->
   <section class="secao abordagem" aria-labelledby="titulo-abordagem">
-    <div class="conteiner abordagem-grade">
+    <div data-revelar-grupo class="conteiner abordagem-grade">
       <div class="texto">
         <h2 class="titulo" id="titulo-abordagem">Abordagem</h2>
         <p>
@@ -49,7 +49,7 @@ const livros = ['Kids 1', 'Teens', 'Beginner 1', 'Beginner 2'];
 
       <div class="material" aria-labelledby="titulo-material">
         <h3 class="titulo-pequeno" id="titulo-material">Material próprio</h3>
-        <ul class="livros">
+        <ul data-revelar-grupo class="livros">
           {
             livros.map((l) => (
               <li>
@@ -81,10 +81,9 @@ const livros = ['Kids 1', 'Teens', 'Beginner 1', 'Beginner 2'];
 
   <!-- O QUE O CURSO INCLUI -->
   <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-inclui">
-    <span class="ponto" style="right: 9%; top: 40%" aria-hidden="true"></span>
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h2 class="titulo" id="titulo-inclui">O que o curso inclui</h2>
-      <ul class="lista-itens">
+      <ul data-revelar-grupo class="lista-itens">
         {
           INCLUI.map((item) => (
             <li>
@@ -99,9 +98,9 @@ const livros = ['Kids 1', 'Teens', 'Beginner 1', 'Beginner 2'];
 
   <!-- MODALIDADES -->
   <section class="secao" aria-labelledby="titulo-modalidades">
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h2 class="titulo" id="titulo-modalidades">Modalidades</h2>
-      <div class="modalidades">
+      <div data-revelar-grupo class="modalidades">
         <article class="modalidade">
           <div class="modalidade-nome">
             <h3><span class="pilula pilula--vip">Aulas VIP</span></h3>
@@ -156,7 +155,7 @@ const livros = ['Kids 1', 'Teens', 'Beginner 1', 'Beginner 2'];
 
   <!-- PERGUNTAS FREQUENTES -->
   <section class="secao" aria-labelledby="titulo-faq">
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h2 class="titulo" id="titulo-faq">Perguntas frequentes</h2>
       <Pendente id="faq" />
       <div class="faq">

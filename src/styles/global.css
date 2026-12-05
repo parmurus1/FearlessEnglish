@@ -11,7 +11,6 @@
   --rosa-forte: #ee3d96; /* só títulos grandes (contraste 3.4:1 no creme) */
   --rosa-claro: #efa3c0;
   --lima: #c5e063;
-  --ciano: #1bc5d4;
   --tinta: #1b2a20;
 
   /* Derivados para acessibilidade (AA) */
@@ -114,9 +113,14 @@ strong {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ciano);
+  outline: 3px solid var(--verde-profundo);
   outline-offset: 3px;
   border-radius: 4px;
+}
+/* Em fundos escuros, o contorno de foco fica creme para continuar visível */
+.hero :focus-visible,
+.rodape :focus-visible {
+  outline-color: var(--creme);
 }
 
 .sr-only {
@@ -171,16 +175,6 @@ strong {
   height: var(--faixa);
   background: var(--verde-escuro);
   clip-path: polygon(0 0, 100% 0, 100% 42%, 0 100%);
-  pointer-events: none;
-}
-
-/* Pontinho ciano decorativo — um por seção, no máximo */
-.ponto {
-  position: absolute;
-  width: clamp(0.9rem, 0.6rem + 0.8vw, 1.5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--ciano);
   pointer-events: none;
 }
 
@@ -459,4 +453,86 @@ strong {
 .pagina-topo .titulo {
   font-size: var(--t-h1);
   margin-bottom: 0.35em;
+}
+
+/* =========================================================================
+   Animações — suaves e só com prefers-reduced-motion: no-preference.
+   A classe .animar é posta no <html> por um script inline (Base.astro)
+   antes da primeira pintura; sem JS, nada fica escondido.
+   ========================================================================= */
+
+/* Transição suave entre páginas (View Transitions nativo, sem JS) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  --curva-suave: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Revelar ao rolar: elementos com data-revelar, e filhos de data-revelar-grupo
+   (estes entram em sequência, com atraso definido por --i). */
+.animar [data-revelar],
+.animar [data-revelar-grupo] > :not([data-revelar-grupo]) {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition:
+    opacity 0.9s var(--curva-suave),
+    translate 0.9s var(--curva-suave);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.animar [data-revelar].visivel,
+.animar [data-revelar-grupo] > .visivel {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Depoimentos chegam como mensagens, cada uma do seu lado */
+.animar .conversa > .bolha--esquerda {
+  translate: -1.5rem 0.5rem;
+}
+.animar .conversa > .bolha--direita {
+  translate: 1.5rem 0.5rem;
+}
+.animar .conversa > .bolha {
+  transition-delay: calc(var(--i, 0) * 350ms);
+}
+.animar .conversa > .bolha.visivel {
+  translate: 0 0;
+}
+
+/* Faixa diagonal verde se desenha da esquerda para a direita */
+.animar .secao--faixa::before {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 1.2s var(--curva-suave);
+}
+.animar .secao--faixa.visivel::before {
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 0 100%);
+}
+
+/* Botões: leve subida ao passar o mouse */
+@media (prefers-reduced-motion: no-preference) {
+  .botao {
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      translate 0.35s var(--curva-suave),
+      box-shadow 0.35s var(--curva-suave);
+  }
+  .botao:hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 22px -10px rgb(23 56 36 / 0.45);
+  }
+  .botao:active {
+    translate: 0 0;
+    box-shadow: none;
+  }
 }

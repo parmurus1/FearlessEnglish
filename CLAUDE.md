@@ -82,9 +82,11 @@ O protótipo acertou as cores em parte, mas **errou a tipografia**.
 --rosa-forte:    #EE3D96;  /* títulos, CTAs, destaque de marca */
 --rosa-claro:    #EFA3C0;  /* subtítulos, pílulas, logo secundário */
 --lima:          #C5E063;  /* pílula "Aulas VIP" — usar com parcimônia */
---ciano:         #1BC5D4;  /* pontinho decorativo, só acento */
 --tinta:         #1B2A20;  /* texto corrido */
 ```
+
+> O "pontinho ciano" que aparece nos prints dos slides **é o cursor do mouse**,
+> não um elemento da marca. Não reproduzir.
 
 ### Tipografia
 

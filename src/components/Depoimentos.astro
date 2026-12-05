@@ -6,11 +6,10 @@ import { DEPOIMENTOS } from '../data/conteudo';
 ---
 
 <section class="secao depoimentos" aria-labelledby="titulo-depoimentos">
-  <span class="ponto" style="right: 9%; top: 4.5rem" aria-hidden="true"></span>
-  <div class="conteiner">
+  <div data-revelar-grupo class="conteiner">
     <h2 class="titulo" id="titulo-depoimentos">O que algumas alunas falam sobre o curso</h2>
     <Pendente id="depoimentos" />
-    <ul class="conversa">
+    <ul data-revelar-grupo class="conversa">
       {
         DEPOIMENTOS.map((d, i) => (
           <li class:list={['bolha', i % 2 === 1 ? 'bolha--direita' : 'bolha--esquerda']}>

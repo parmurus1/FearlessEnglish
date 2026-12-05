@@ -10,7 +10,7 @@ import { INCLUI, LEGAL_PRECOS, PLANOS, reais } from '../data/conteudo';
   descricao="Valores das aulas VIP e em dupla da Fearless English, material didático e condições de matrícula."
 >
   <section class="pagina-topo">
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <h1 class="titulo">Investimento</h1>
       <p class="introducao">Mensalidades com {PLANOS.contrato}.</p>
       <Pendente id="contrato" />
@@ -19,11 +19,11 @@ import { INCLUI, LEGAL_PRECOS, PLANOS, reais } from '../data/conteudo';
   </section>
 
   <section class="secao planos" aria-label="Valores por modalidade">
-    <div class="conteiner planos-grade">
+    <div data-revelar-grupo class="conteiner planos-grade">
       <article class="plano">
         <h2 class="plano-nome"><span class="pilula pilula--vip">{PLANOS.vip.nome}</span></h2>
         <Pendente id="nome-vip" />
-        <ul class="precos">
+        <ul data-revelar-grupo class="precos">
           {
             PLANOS.vip.opcoes.map((o) => (
               <li>
@@ -42,7 +42,7 @@ import { INCLUI, LEGAL_PRECOS, PLANOS, reais } from '../data/conteudo';
 
       <article class="plano">
         <h2 class="plano-nome"><span class="pilula pilula--dupla">{PLANOS.dupla.nome}</span></h2>
-        <ul class="precos">
+        <ul data-revelar-grupo class="precos">
           {
             PLANOS.dupla.opcoes.map((o) => (
               <li>
@@ -71,7 +71,7 @@ import { INCLUI, LEGAL_PRECOS, PLANOS, reais } from '../data/conteudo';
   </section>
 
   <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-material">
-    <div class="conteiner extras-grade">
+    <div data-revelar-grupo class="conteiner extras-grade">
       <div>
         <h2 class="titulo" id="titulo-material">Material didático</h2>
         <p class="texto">Material próprio da Fearless, cobrado à parte da mensalidade.</p>
@@ -93,13 +93,13 @@ import { INCLUI, LEGAL_PRECOS, PLANOS, reais } from '../data/conteudo';
 
       <div>
         <h2 class="titulo" id="titulo-inclui">Todas as modalidades incluem</h2>
-        <ul class="inclui-curto">
+        <ul data-revelar-grupo class="inclui-curto">
           {INCLUI.map((i) => <li>{i.titulo}</li>)}
         </ul>
         <a class="link-mais" href="/aulas/">Como as aulas funcionam</a>
       </div>
     </div>
-    <div class="conteiner">
+    <div data-revelar-grupo class="conteiner">
       <p class="legal">{LEGAL_PRECOS}</p>
     </div>
   </section>
