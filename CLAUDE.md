@@ -117,7 +117,10 @@ O protótipo acertou as cores em parte, mas **errou a tipografia**.
 
 - A ousadia fica no hero (verde, título enorme, foto com recorte orgânico).
   O resto é calmo: listas no estilo dos slides em vez de grade de cards.
-- Uma única animação: a entrada do hero. Nada de revelar cada seção ao rolar.
+- Animações suaves, a pedido do dev: entrada do hero, blocos que aparecem ao
+  rolar (fade lento, itens em sequência), faixa verde que se desenha,
+  depoimentos chegando como mensagens e transição entre páginas. Tudo
+  desligado com `prefers-reduced-motion` e nada fica escondido sem JS.
 - Faixa diagonal verde só nas trocas de fundo, não em toda seção.
 
 ---
