@@ -1,0 +1,63 @@
+---
+// Lista de tudo que falta confirmar com a Mica. Não entra no sitemap,
+// não é indexada, e a publicação fica travada enquanto houver itens.
+import Base from '../layouts/Base.astro';
+import { PENDENCIAS } from '../data/pendencias';
+---
+
+<Base titulo="O que falta confirmar" descricao="Lista interna de pendências do site." semIndice>
+  <section class="secao">
+    <div class="conteiner">
+      <h1 class="titulo">O que falta confirmar</h1>
+      <p class="introducao">
+        Estes itens aparecem no site com um selo amarelo. O site só pode ser publicado quando a lista estiver vazia.
+      </p>
+      <ol class="pendencias">
+        {
+          PENDENCIAS.map((p) => (
+            <li id={p.id}>
+              <h2>{p.titulo}</h2>
+              <p>{p.pergunta}</p>
+              <p class="onde">Aparece em: {p.onde.join(', ')}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pendencias {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin-top: 2.5rem;
+    max-width: 48rem;
+  }
+  .pendencias li {
+    padding: 1.25rem 0 1.25rem 0.5rem;
+    border-bottom: 1px solid rgb(43 91 61 / 0.15);
+    scroll-margin-top: 6rem;
+  }
+  .pendencias li:target {
+    background: #fff4c7;
+  }
+  .pendencias li::marker {
+    font-family: var(--fonte-display);
+    font-size: 1.4rem;
+    color: var(--rosa-texto);
+  }
+  .pendencias h2 {
+    font-size: var(--t-h3);
+    color: var(--verde-profundo);
+    margin-bottom: 0.4rem;
+  }
+  .pendencias p {
+    margin: 0 0 0.4rem;
+    max-width: var(--medida);
+  }
+  .onde {
+    font-size: var(--t-pequeno);
+    color: var(--tinta-suave);
+  }
+</style>

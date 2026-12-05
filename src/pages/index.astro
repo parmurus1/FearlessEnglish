@@ -1,0 +1,380 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Pendente from '../components/Pendente.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Chamada from '../components/Chamada.astro';
+import { CAMINHOS, INCLUI, SONHOS } from '../data/conteudo';
+import { SITE, linkWhatsapp } from '../data/site';
+import fotoLondres from '../assets/fotos/mica-londres.png';
+import fotoCafe from '../assets/fotos/cafe-da-manha.png';
+
+const whatsapp = linkWhatsapp();
+
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: SITE.nome,
+  description: SITE.descricao,
+  url: SITE.url,
+  sameAs: [SITE.instagram],
+  founder: { '@type': 'Person', name: 'Micaellen de Melo', jobTitle: 'Professora de inglês' },
+  areaServed: 'BR',
+  availableLanguage: ['pt-BR', 'en'],
+};
+---
+
+<Base dadosEstruturados={dadosEstruturados}>
+  <!-- HERO — como a capa da proposta comercial -->
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="conteiner hero-grade">
+      <div class="hero-texto">
+        <h1 id="titulo-hero" class="hero-titulo">
+          A vida que você quer viver também pode acontecer em inglês.
+        </h1>
+        <p class="hero-sub">
+          Aulas online e ao vivo para mulheres e adolescentes que querem aprender com leveza, sem julgamento e sem medo de
+          errar.
+        </p>
+        <div class="acoes">
+          <a class="botao botao--primario" href={whatsapp ?? '/contato/'}>Quero começar</a>
+          <a class="botao botao--claro" href="/aulas/">Conhecer as aulas</a>
+        </div>
+      </div>
+
+      <figure class="hero-foto">
+        <div class="blob">
+          <Image
+            src={fotoLondres}
+            alt="Teacher Mica sorrindo numa calçada de Londres, com o Big Ben ao fundo"
+            widths={[320, 434]}
+            sizes="(min-width: 56rem) 26rem, 80vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption>Teacher Mica, em Londres. Professora desde {SITE.professoraDesde}.</figcaption>
+        <div class="hero-pendente"><Pendente id="fotos" detalhe="trocar pela foto original em alta" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TALVEZ SEJA... -->
+  <section class="secao sonhos" aria-labelledby="titulo-sonhos">
+    <span class="ponto" style="right: 10%; top: 3.5rem" aria-hidden="true"></span>
+    <div class="conteiner sonhos-grade">
+      <h2 class="titulo" id="titulo-sonhos">Talvez seja…</h2>
+      <div>
+        <ul class="sonhos-lista">
+          {SONHOS.map((s) => <li>{s}</li>)}
+        </ul>
+        <p class="sonhos-fecho">O inglês pode fazer parte de tudo isso. E você não precisa chegar sabendo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É — três caminhos -->
+  <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-caminhos">
+    <div class="conteiner">
+      <h2 class="titulo" id="titulo-caminhos">Para quem é a Fearless</h2>
+      <p class="introducao">Para mulheres e meninas em diferentes momentos da jornada com o inglês.</p>
+      <div class="caminhos">
+        {
+          CAMINHOS.map((c) => (
+            <div class="caminho">
+              <h3>{c.titulo}</h3>
+              <ul>
+                {c.itens.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="frase caminhos-frase">
+        Para quem sonha com uma vida cheia de viagens, liberdade, cafés, experiências novas e um toque de comédia romântica
+        dos anos 1990 e 2000.
+      </p>
+    </div>
+  </section>
+
+  <!-- SOBRE A FEARLESS -->
+  <section class="secao" aria-labelledby="titulo-sobre">
+    <div class="conteiner sobre-grade">
+      <figure class="polaroid">
+        <Image
+          src={fotoCafe}
+          alt="Xícara de café ao lado do livro English Grammar in Use"
+          widths={[320, 425]}
+          sizes="(min-width: 48rem) 21rem, 85vw"
+        />
+        <figcaption>Um café e um livro de inglês</figcaption>
+      </figure>
+      <div class="texto">
+        <h2 class="titulo" id="titulo-sobre">Sobre a Fearless English</h2>
+        <p>
+          A Fearless English nasceu para ajudar mulheres e adolescentes a aprenderem inglês de forma leve, prática e sem
+          medo de se comunicar. Mais do que ensinar regras, o objetivo é construir confiança, independência e segurança
+          para que o inglês deixe de parecer uma barreira e passe a fazer parte da vida real.
+        </p>
+        <p>
+          Aqui, a aluna não precisa chegar sabendo, não precisa ter a pronúncia perfeita e não precisa sentir vergonha
+          por ter esquecido o que estudou.
+        </p>
+        <p class="frase">Ela só precisa estar disposta a começar.</p>
+        <a class="link-mais" href="/sobre/">Conheça a história da Teacher Mica</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE O CURSO INCLUI -->
+  <section class="secao" aria-labelledby="titulo-inclui">
+    <span class="ponto" style="right: 9%; top: 4.5rem" aria-hidden="true"></span>
+    <div class="conteiner">
+      <h2 class="titulo" id="titulo-inclui">O que o curso inclui</h2>
+      <ul class="lista-itens">
+        {
+          INCLUI.map((item) => (
+            <li>
+              <h3 class="titulo-pequeno">{item.titulo}</h3>
+              <p>{item.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="link-mais" href="/aulas/">Como as aulas funcionam</a>
+    </div>
+  </section>
+
+  <!-- MODALIDADES -->
+  <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-modalidades">
+    <div class="conteiner">
+      <h2 class="titulo" id="titulo-modalidades">Modalidades</h2>
+      <div class="modalidades">
+        <div class="modalidade">
+          <div>
+            <span class="pilula pilula--vip">Aulas VIP</span>
+            <Pendente id="nome-vip" />
+          </div>
+          <p>
+            Aulas particulares com <strong>acompanhamento mais próximo</strong>, focado nas necessidades de cada aluna
+            e <strong>respeitando seu ritmo</strong>.
+          </p>
+        </div>
+        <div class="modalidade">
+          <div><span class="pilula pilula--dupla">Aulas em dupla</span></div>
+          <p>
+            Para duas pessoas que desejam estudar juntas, compartilhar a experiência de aprendizado e praticar o inglês
+            em conjunto. <strong>Disponível para duplas já formadas.</strong>
+          </p>
+        </div>
+      </div>
+      <a class="link-mais" href="/planos/">Ver valores e condições</a>
+    </div>
+  </section>
+
+  <Depoimentos />
+  <Chamada />
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    background: var(--verde-escuro);
+    color: var(--creme);
+    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(4rem, 3rem + 5vw, 7rem);
+    overflow: hidden;
+  }
+  .hero-grade {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .hero-grade {
+      grid-template-columns: 1.35fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .hero-titulo {
+    font-size: var(--t-h1);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--creme);
+    max-width: 12ch;
+  }
+  .hero-sub {
+    margin-top: 1.75rem;
+    max-width: 38ch;
+    font-size: var(--t-destaque);
+    line-height: 1.5;
+    color: var(--rosa-sobre-verde);
+  }
+  .hero-foto {
+    margin: 0;
+    justify-self: center;
+    width: min(26rem, 82vw);
+  }
+  .hero-foto .blob {
+    aspect-ratio: 434 / 476;
+  }
+  .hero-foto figcaption {
+    margin-top: 1rem;
+    font-family: var(--fonte-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--creme);
+    text-align: center;
+  }
+  .hero-pendente {
+    text-align: center;
+  }
+  @media (max-width: 55.99rem) {
+    .hero-foto {
+      width: min(17rem, 70vw);
+    }
+  }
+
+  /* Único momento de animação do site: a capa "monta" ao carregar. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-titulo,
+    .hero-sub,
+    .hero .acoes {
+      animation: subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero-sub {
+      animation-delay: 0.12s;
+    }
+    .hero .acoes {
+      animation-delay: 0.22s;
+    }
+    .hero-foto .blob {
+      animation: florescer 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  @keyframes florescer {
+    from {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+
+  /* ---------- talvez seja ---------- */
+  .sonhos-grade {
+    display: grid;
+    gap: 1rem 4rem;
+  }
+  @media (min-width: 56rem) {
+    .sonhos-grade {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+  .sonhos-lista li {
+    padding-block: 0.7rem;
+    font-family: var(--fonte-display);
+    font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--verde-profundo);
+  }
+  .sonhos-lista li + li {
+    border-top: 1px solid rgb(43 91 61 / 0.15);
+  }
+  .sonhos-fecho {
+    margin-top: 2rem;
+    font-weight: 500;
+    max-width: 40ch;
+  }
+
+  /* ---------- caminhos ---------- */
+  .caminhos {
+    display: grid;
+    gap: 2.5rem;
+    margin-block: 3rem;
+  }
+  @media (min-width: 56rem) {
+    .caminhos {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+  }
+  .caminho h3 {
+    font-size: var(--t-h3);
+    color: var(--verde-profundo);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--rosa-claro);
+  }
+  .caminho li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.6rem;
+  }
+  .caminho li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.45em;
+    width: 0.45rem;
+    height: 0.8rem;
+    border-right: 2px solid var(--rosa-texto);
+    border-bottom: 2px solid var(--rosa-texto);
+    rotate: 40deg;
+  }
+  .caminhos-frase {
+    max-width: 34ch;
+  }
+
+  /* ---------- sobre ---------- */
+  .sobre-grade {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .sobre-grade {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 5rem;
+    }
+  }
+  .sobre-grade .polaroid {
+    justify-self: center;
+    margin: 0;
+  }
+  .sobre-grade .frase {
+    margin-top: 1.5rem;
+  }
+
+  /* ---------- modalidades ---------- */
+  .modalidades {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 1rem;
+  }
+  .modalidade {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .modalidade {
+      grid-template-columns: 22rem 1fr;
+      gap: 3rem;
+    }
+  }
+  .modalidade p {
+    margin: 0;
+    max-width: 52ch;
+  }
+  .modalidade strong {
+    color: var(--tinta);
+  }
+</style>

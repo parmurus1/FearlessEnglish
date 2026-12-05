@@ -1,0 +1,69 @@
+---
+// PENDENTE (logo): reconstrução em texto do lockup "Fearless ENGLISH by Mica".
+// Substituir pelo SVG oficial quando a Mica enviar — ver src/data/pendencias.ts.
+interface Props {
+  tamanho?: 'normal' | 'grande';
+  claro?: boolean;
+}
+const { tamanho = 'normal', claro = false } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${tamanho}`, { 'logo--claro': claro }]} aria-hidden="true">
+  <svg class="logo-coroa" viewBox="0 0 24 14" aria-hidden="true">
+    <path d="M2 4l5 4 5-7 5 7 5-4-2 9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+  </svg>
+  <span class="logo-fearless">Fearless</span>
+  <span class="logo-english">English</span>
+  <span class="logo-by">by Mica</span>
+</span>
+
+<style>
+  .logo {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: var(--fonte-display);
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+  .logo-coroa {
+    position: absolute;
+    left: 0.9em;
+    top: -0.42em;
+    width: 0.72em;
+    color: var(--rosa-claro);
+    rotate: -14deg;
+  }
+  .logo-fearless {
+    font-weight: 700;
+    font-size: 1.5em;
+    letter-spacing: -0.04em;
+    color: var(--rosa-forte);
+  }
+  .logo-english {
+    font-weight: 700;
+    font-size: 1.04em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 0.08em;
+    color: #d9679a;
+  }
+  .logo-by {
+    align-self: flex-end;
+    margin-top: 0.06em;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 0.72em;
+    color: var(--verde-escuro);
+  }
+  .logo--claro .logo-english {
+    color: var(--rosa-claro);
+  }
+  .logo--claro .logo-by {
+    color: var(--creme);
+  }
+  .logo--grande {
+    font-size: 1.9rem;
+  }
+</style>

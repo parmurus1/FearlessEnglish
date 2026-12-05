@@ -1,0 +1,41 @@
+---
+// Fechamento das páginas — texto da Mica (último slide da proposta).
+import { linkWhatsapp } from '../data/site';
+const whatsapp = linkWhatsapp();
+---
+
+<section class="secao secao--faixa chamada" aria-labelledby="titulo-chamada">
+  <div class="conteiner chamada-interno">
+    <h2 class="chamada-titulo" id="titulo-chamada">Seu próximo capítulo pode começar aqui</h2>
+    <p class="chamada-texto">
+      Aprender inglês pode abrir portas para viagens, novas experiências, oportunidades profissionais e até para aquelas
+      pequenas conquistas que hoje parecem distantes.
+    </p>
+    <div class="acoes">
+      <a class="botao botao--primario" href={whatsapp ?? '/contato/'}>Falar com a Mica</a>
+      <a class="botao botao--contorno" href="/planos/">Ver planos e valores</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chamada {
+    background: var(--rosa-fundo);
+  }
+  .chamada-interno {
+    display: grid;
+    justify-items: start;
+  }
+  .chamada-titulo {
+    font-size: var(--t-h1);
+    color: var(--rosa-forte);
+    max-width: 14ch;
+    margin-bottom: 0.4em;
+  }
+  .chamada-texto {
+    font-size: var(--t-destaque);
+    line-height: 1.5;
+    max-width: 44ch;
+    font-weight: 500;
+  }
+</style>

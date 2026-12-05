@@ -69,6 +69,11 @@ referência, o que sugere preferência por multi-página.
 
 ### Passo a passo
 
+> **Estado em 05/12/2026:** passos 1 a 4 feitos, 5 a 8 parcialmente (tudo que
+> depende da Mica está marcado como pendente no site — ver `/pendencias`).
+> Estrutura multipágina escolhida, por ela ter gostado do menu do site de
+> referência.
+
 1. **Criar o repo** com `index.html` atual + estes `docs/`. Commit inicial.
 2. **Inicializar o Astro** sobre o repo (`npm create astro@latest`), saída estática.
 3. **Portar o protótipo** para componentes Astro: `Header`, `Footer`, `Hero`,

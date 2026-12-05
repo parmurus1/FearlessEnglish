@@ -89,18 +89,34 @@ O protótipo acertou as cores em parte, mas **errou a tipografia**.
 ### Tipografia
 
 - **Display/títulos:** serifada de alto contraste, elegante (estilo editorial).
-  O protótipo usa Fredoka — **trocar**. Fredoka é arredondada e infantil, destoa
-  da proposta. Buscar algo como Playfair Display, Prata ou similar.
-- **Corpo:** sans geométrica (Poppins ou equivalente).
+  Em uso: **Bodoni Moda** (a mais próxima dos títulos dos slides entre as
+  gratuitas). Se a Mica disser o nome da fonte do Canva, trocar.
+- **Corpo:** **Poppins** (a mesma dos slides).
+- Fontes servidas pelo próprio site (Fontsource), sem Google Fonts — nenhuma
+  requisição a terceiros, o que também simplifica a LGPD.
 - **Script:** só no logo e em acentos pontuais.
 
 ### Marca
 
 - Logo: lockup "Fearless ENGLISH by Mica" com coroa. **Pedir o arquivo vetorial
-  à Mica** — hoje o protótipo reconstrói o logo em texto, o que não é aceitável
-  na versão final.
+  à Mica** — hoje `src/components/Logo.astro` reconstrói o logo em texto, o que
+  não é aceitável na versão final.
 - Faixa diagonal verde no topo das seções é um motivo recorrente dos slides dela.
   Vale reproduzir no site.
+
+### Regras de contraste (AA) já decididas
+
+- `--rosa-forte` só em títulos grandes (≥ 24px). Em texto pequeno e botões,
+  usar `--rosa-texto` (#C81E78).
+- Texto das pílulas em `--rosa-pilula` (#B5176C), nunca rosa-forte sobre lima.
+- Texto rosa sobre o verde: `--rosa-sobre-verde` (#F5C4D7), não rosa-claro.
+
+### Princípios de design já aplicados
+
+- A ousadia fica no hero (verde, título enorme, foto com recorte orgânico).
+  O resto é calmo: listas no estilo dos slides em vez de grade de cards.
+- Uma única animação: a entrada do hero. Nada de revelar cada seção ao rolar.
+- Faixa diagonal verde só nas trocas de fundo, não em toda seção.
 
 ---
 
@@ -123,7 +139,7 @@ Links oficiais atuais:
 
 ## 6. Referências
 
-- **Protótipo atual:** `https://fearlessenglish.vercel.app/` (arquivo `index.html` neste repo)
+- **Protótipo antigo:** `https://fearlessenglish.vercel.app/` (arquivo `prototipo/index.html` neste repo, só para consulta)
 - **Site que a Mica gostou:** `https://littleclassicalenglish.com.br/` — ela
   elogiou "o estilo e o menu". É um site multi-página, caloroso, ilustrado, com
   navegação por caminhos ("Três caminhos para a sua família"). Ela avisou que

@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FotoPendente from '../components/FotoPendente.astro';
+import Pendente from '../components/Pendente.astro';
+import Chamada from '../components/Chamada.astro';
+import fotoLondres from '../assets/fotos/mica-londres.png';
+---
+
+<Base
+  titulo="Quem é a Teacher Mica"
+  descricao="Professora desde 2014, a Teacher Mica chegou ao inglês pela cultura pop e hoje ensina mulheres e adolescentes a usarem o idioma para realizar os próprios sonhos."
+>
+  <section class="pagina-topo">
+    <div class="conteiner">
+      <h1 class="titulo">Quem é a Teacher Mica?</h1>
+      <p class="introducao">
+        Micaellen de Melo é professora de inglês desde 2014. Esta é a história dela, contada por ela.
+      </p>
+    </div>
+  </section>
+
+  <section class="secao capitulo" aria-label="Como o inglês entrou na vida da Mica">
+    <div class="conteiner capitulo-grade">
+      <div class="texto">
+        <p>
+          Comecei a trabalhar como professora em 2014, mas o inglês faz parte da minha vida desde muito antes disso. Cresci
+          assistindo aos clássicos da Disney e, conforme fui crescendo, me apaixonei também pelos filmes, séries e musicais
+          da emissora, e foi através da cultura pop que minha curiosidade pelo idioma começou a ficar cada vez maior.
+        </p>
+        <p>
+          Primeiro, eu queria aprender a cantar as minhas músicas favoritas e realmente entender o que elas diziam. Depois,
+          veio a vontade de compreender as minhas cantoras favoritas não só nas músicas, mas também nas entrevistas, nos
+          filmes, nas séries e em tudo aquilo que eu acompanhava sobre elas.
+        </p>
+        <p>
+          Aos 12 anos, comecei a estudar inglês formalmente e, com o passar do tempo, o idioma começou a fazer parte também
+          dos meus sonhos: conhecer a Disney, viajar pelo mundo e conseguir conversar com as artistas que tanto me
+          inspiravam, caso um dia tivesse a oportunidade de conhecê-las.
+        </p>
+      </div>
+      <FotoPendente descricao="Mica em ambiente de aula ou sessão de fotos (sem cenário de marca)" class="capitulo-foto" />
+    </div>
+  </section>
+
+  <section class="secao secao--faixa secao--rosa sonho" aria-label="O sonho de ensinar">
+    <span class="ponto" style="right: 9%; top: 45%" aria-hidden="true"></span>
+    <div class="conteiner">
+      <p class="sonho-frase">
+        No meio desse caminho, surgiu um novo sonho: ensinar outras mulheres a usarem o inglês para realizarem os sonhos
+        delas também.
+      </p>
+    </div>
+  </section>
+
+  <section class="secao capitulo" aria-label="Teacher Leo, Londres e Paris">
+    <div class="conteiner capitulo-grade capitulo-grade--invertida">
+      <div class="texto">
+        <p>
+          E não posso falar sobre essa história sem citar uma das minhas grandes inspirações como professora, o Teacher
+          Leo, alguém que conseguia me fazer acordar sorrindo em pleno sábado de manhã porque eu estava animada para
+          participar da aula. Foi com ele que entendi, ainda como aluna, o quanto um professor pode transformar a relação de
+          alguém com o aprendizado.
+        </p>
+        <p>
+          Em 2025, tive a oportunidade de estudar em Londres e continuar aperfeiçoando meu inglês. Durante essa mesma viagem,
+          também realizei o sonho de conhecer Paris e a Disneyland Paris, e vivi tudo isso utilizando o idioma que começou,
+          tantos anos antes, com uma menina que só queria entender e cantar suas músicas favoritas.
+        </p>
+        <p>
+          Hoje, uma das minhas maiores prioridades como professora é oferecer um ambiente seguro, acolhedor e um ensino de
+          qualidade, para que você desenvolva o inglês com confiança e, assim como eu, também se sinta{' '}
+          <strong>destemida para realizar os seus sonhos.</strong>
+        </p>
+      </div>
+      <div class="capitulo-fotos">
+        <figure class="foto-londres">
+          <div class="blob">
+            <Image
+              src={fotoLondres}
+              alt="Mica sorrindo numa calçada de Londres, com o Big Ben ao fundo"
+              widths={[320, 434]}
+              sizes="(min-width: 56rem) 22rem, 80vw"
+            />
+          </div>
+          <figcaption>Londres, 2025</figcaption>
+          <Pendente id="fotos" detalhe="foto original em alta" />
+        </figure>
+        <FotoPendente descricao="Mica na Disneyland Paris, em frente ao castelo" proporcao="3 / 4" class="foto-paris" />
+      </div>
+    </div>
+  </section>
+
+  <Chamada />
+</Base>
+
+<style>
+  .capitulo {
+    padding-top: 0;
+  }
+  .capitulo-grade {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .capitulo-grade {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 5rem;
+    }
+    .capitulo-grade--invertida {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+  .capitulo-grade :global(.capitulo-foto) {
+    max-width: 24rem;
+    justify-self: center;
+  }
+  .sonho {
+    margin-bottom: var(--secao);
+  }
+  .sonho-frase {
+    font-family: var(--fonte-display);
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--rosa-texto);
+    max-width: 22ch;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .capitulo-fotos {
+    display: grid;
+    gap: 2.5rem;
+    justify-items: center;
+  }
+  .foto-londres {
+    margin: 0;
+    width: min(22rem, 80vw);
+    text-align: center;
+  }
+  .foto-londres .blob {
+    aspect-ratio: 434 / 476;
+  }
+  .foto-londres figcaption {
+    margin-top: 0.75rem;
+    font-family: var(--fonte-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--tinta-suave);
+  }
+  .capitulo-fotos :global(.foto-paris) {
+    max-width: 18rem;
+    rotate: 2deg;
+  }
+</style>

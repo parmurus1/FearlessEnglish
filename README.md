@@ -1,28 +1,75 @@
-# Fearless English by Mica — Site
+# Fearless English by Mica — site
 
-Site estático de página única (`index.html`), sem build step — pronto para o Vercel.
+Site institucional da Teacher Mica, feito em [Astro](https://astro.build) e
+publicado como site 100% estático na Cloudflare.
 
-## Como publicar no Vercel
+Antes de mexer, leia o [`CLAUDE.md`](CLAUDE.md) (escopo, identidade visual) e
+os documentos em [`docs/`](docs/).
 
-**Opção mais simples (arrastar e soltar):**
-1. Acesse vercel.com e faça login.
-2. Clique em "Add New… → Project".
-3. Escolha "Deploy" via upload e arraste esta pasta (`fearless-english-site`).
-4. O Vercel detecta como projeto estático automaticamente — não precisa configurar build command nem output directory.
+## Rodar no computador
 
-**Opção com GitHub (recomendada para poder atualizar depois):**
-1. Crie um repositório no GitHub e suba os arquivos desta pasta.
-2. No Vercel: "Add New… → Project" → importe o repositório.
-3. Em "Framework Preset", deixe como "Other". Não é necessário Build Command nem Output Directory.
-4. Clique em "Deploy".
+Precisa do Node.js 22 ou mais novo.
 
-## Editar textos, cores ou o link do formulário
+```bash
+npm install
+npm run dev
+```
 
-Tudo está em um único arquivo, `index.html`:
-- **Cores**: no topo do arquivo, dentro de `<style>`, na seção `:root` (variáveis como `--pink-600`, `--green-800`).
-- **Textos**: procure pelo texto que quer mudar diretamente no HTML (está tudo em português, fácil de localizar).
-- **Link do formulário**: aparece em dois lugares — botão final (`#cta`) e rodapé — busque por `docs.google.com/forms`.
+Abre em `http://localhost:4321`.
 
-## Onde entram as fotos reais
+## Onde fica cada coisa
 
-Os locais reservados para fotos estão marcados com comentários `<!-- PLACEHOLDER: ... -->` no HTML (hero, seção "Sobre", seção "Para quem"). Quando tiver as imagens, é só trocar o bloco de placeholder (ilustração em SVG) por uma tag `<img src="..." alt="...">`. Posso fazer essa troca por você quando enviar os arquivos.
+| O que | Onde |
+|---|---|
+| Links, WhatsApp, domínio | `src/data/site.ts` |
+| Preços, depoimentos, listas de texto | `src/data/conteudo.ts` |
+| O que falta confirmar com a Mica | `src/data/pendencias.ts` |
+| Páginas (`/`, `/sobre`, `/aulas`, `/planos`, `/contato`) | `src/pages/` |
+| Cabeçalho, rodapé, logo, depoimentos | `src/components/` |
+| Cores, fontes, estilos gerais | `src/styles/global.css` |
+| Fotos | `src/assets/fotos/` (o Astro gera WebP e tamanhos menores sozinho) |
+| Protótipo antigo, só para consulta | `prototipo/index.html` |
+
+## Pendências e a trava de publicação
+
+Tudo o que ainda depende de resposta da Mica aparece no site com um **selo
+amarelo "Pendente"**, e a lista completa fica em `/pendencias`.
+
+Quando ela responder:
+
+1. Aplique a resposta (ex.: preço em `src/data/conteudo.ts`).
+2. Apague os `<Pendente id="...">` com aquele id nas páginas.
+3. Remova o item de `src/data/pendencias.ts`.
+
+Se sobrar um selo apontando para um id removido, o build quebra e diz onde.
+
+`npm run build:publicar` **falha enquanto houver qualquer pendência**. É de
+propósito: impede que preço não confirmado ou depoimento sem autorização vá
+ao ar. Para ver o site durante o desenvolvimento, use `npm run build` (sem a
+trava).
+
+## Publicar (Cloudflare Workers)
+
+Uma vez só: criar conta na Cloudflare e rodar `npx wrangler login`.
+
+```bash
+npm run deploy
+```
+
+Isso roda o build com a trava e envia a pasta `dist/` (configuração em
+`wrangler.jsonc`). Também dá para conectar o repositório pelo painel da
+Cloudflare (Workers & Pages → Create → Import a repository) com o comando de
+build `npm run build:publicar`.
+
+O protótipo antigo continua no Vercel enquanto isso. O plano gratuito do
+Vercel não permite uso comercial, então ele deve sair de lá quando este site
+for publicado. Ver `CLAUDE.md` §3.
+
+## Trocar uma foto pendente
+
+Coloque o arquivo em `src/assets/fotos/`, importe na página e troque o
+`<FotoPendente ... />` por:
+
+```astro
+<Image src={minhaFoto} alt="Descrição do que aparece na foto" />
+```

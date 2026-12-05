@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Pendente from '../components/Pendente.astro';
+import { SITE, linkWhatsapp } from '../data/site';
+import { LEGAL_PRECOS } from '../data/conteudo';
+
+const whatsapp = linkWhatsapp();
+---
+
+<Base
+  titulo="Contato"
+  descricao="Fale com a Teacher Mica para consultar os horários disponíveis e encontrar a modalidade de aula que combina com a sua rotina."
+>
+  <section class="pagina-topo">
+    <div class="conteiner">
+      <h1 class="titulo">Vamos começar?</h1>
+      <p class="introducao">
+        Entre em contato para consultar os horários disponíveis e encontrar a modalidade que mais combina com a sua rotina.
+      </p>
+    </div>
+  </section>
+
+  <section class="secao canais-secao" aria-label="Formas de contato">
+    <div class="conteiner">
+      <ul class="canais">
+        <li class="canal canal--principal">
+          <h2>WhatsApp</h2>
+          <p>O jeito mais rápido de falar com a Mica. Conte em que momento você está com o inglês.</p>
+          {
+            whatsapp ? (
+              <a class="botao botao--whatsapp" href={whatsapp} rel="noopener">
+                Conversar no WhatsApp
+              </a>
+            ) : (
+              <Pendente id="whatsapp" detalhe="o botão aparece quando o número for definido" />
+            )
+          }
+        </li>
+        <li class="canal">
+          <h2>Formulário de interesse</h2>
+          <p>Prefere escrever com calma? Preencha o formulário e a Mica responde.</p>
+          <a class="botao botao--primario" href={SITE.formulario} rel="noopener">Preencher o formulário</a>
+          <p class="privacidade">
+            O formulário abre no Google Forms. As informações enviadas são usadas só para a Teacher Mica responder sobre as
+            aulas. Para pedir a exclusão dos seus dados, fale com ela pelo Instagram.
+          </p>
+          <Pendente id="privacidade" />
+        </li>
+        <li class="canal">
+          <h2>Instagram</h2>
+          <p>Acompanhe dicas, bastidores das aulas e novidades em {SITE.instagramUsuario}.</p>
+          <a class="botao botao--contorno" href={SITE.instagram} rel="noopener">Abrir o Instagram</a>
+        </li>
+      </ul>
+      <p class="legal">{LEGAL_PRECOS}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .canais-secao {
+    padding-top: 0;
+  }
+  .canais {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  @media (min-width: 56rem) {
+    .canais {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+    }
+  }
+  .canal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border-radius: 1.25rem;
+    background: #fff;
+    border: 1px solid rgb(43 91 61 / 0.12);
+  }
+  .canal--principal {
+    background: var(--rosa-fundo);
+    border-color: transparent;
+  }
+  .canal h2 {
+    font-size: var(--t-h3);
+    color: var(--verde-profundo);
+    margin-bottom: 0.5rem;
+  }
+  .canal > p {
+    margin-bottom: 1.25rem;
+  }
+  .canal .botao {
+    margin-top: auto;
+  }
+  .privacidade {
+    margin: 1rem 0 0.25rem;
+    font-size: var(--t-pequeno);
+    color: var(--tinta-suave);
+  }
+</style>

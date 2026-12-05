@@ -1,0 +1,78 @@
+---
+// Depoimentos reais (proposta comercial). Formato de conversa, como chegaram:
+// pelo WhatsApp. Sem nome e sem foto — ver pendência "depoimentos".
+import Pendente from './Pendente.astro';
+import { DEPOIMENTOS } from '../data/conteudo';
+---
+
+<section class="secao depoimentos" aria-labelledby="titulo-depoimentos">
+  <span class="ponto" style="right: 9%; top: 4.5rem" aria-hidden="true"></span>
+  <div class="conteiner">
+    <h2 class="titulo" id="titulo-depoimentos">O que algumas alunas falam sobre o curso</h2>
+    <Pendente id="depoimentos" />
+    <ul class="conversa">
+      {
+        DEPOIMENTOS.map((d, i) => (
+          <li class:list={['bolha', i % 2 === 1 ? 'bolha--direita' : 'bolha--esquerda']}>
+            <blockquote>
+              {d.paragrafos.map((p) => (
+                <p>{p}</p>
+              ))}
+            </blockquote>
+            <p class="bolha-rodape">
+              <span>{d.autoria}</span>
+              <time>{d.hora}</time>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .conversa {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 52rem;
+    margin-top: 2.5rem;
+  }
+  .bolha {
+    position: relative;
+    max-width: 38rem;
+    padding: 1rem 1.25rem 0.6rem;
+    background: #fff;
+    border-radius: 1.1rem;
+    box-shadow: 0 1px 1.5px rgb(23 56 36 / 0.16);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .bolha--esquerda {
+    align-self: flex-start;
+    border-top-left-radius: 0.25rem;
+  }
+  .bolha--direita {
+    align-self: flex-end;
+    border-top-right-radius: 0.25rem;
+    background: #e6f2dc;
+  }
+  .bolha blockquote {
+    margin: 0;
+  }
+  .bolha blockquote p {
+    margin: 0 0 0.6em;
+  }
+  .bolha-rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--tinta-suave);
+  }
+  .bolha-rodape span {
+    font-weight: 600;
+    color: var(--verde-escuro);
+  }
+</style>

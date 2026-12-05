@@ -1,0 +1,11 @@
+// Cloudflare Workers com static assets — site 100% estático, sem código no servidor.
+// Deploy: `npm run deploy` (roda o build de publicação antes).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fearless-english",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

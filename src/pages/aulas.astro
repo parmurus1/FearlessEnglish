@@ -1,0 +1,283 @@
+---
+import Base from '../layouts/Base.astro';
+import FotoPendente from '../components/FotoPendente.astro';
+import Pendente from '../components/Pendente.astro';
+import Chamada from '../components/Chamada.astro';
+import { INCLUI } from '../data/conteudo';
+
+const livros = ['Kids 1', 'Teens', 'Beginner 1', 'Beginner 2'];
+---
+
+<Base
+  titulo="Como são as aulas"
+  descricao="Aulas de inglês online e ao vivo pelo Google Meet, com material próprio, as quatro habilidades trabalhadas juntas e prática de conversação desde o início."
+>
+  <section class="pagina-topo">
+    <div class="conteiner">
+      <h1 class="titulo">Como são as aulas</h1>
+      <p class="introducao">
+        Na Fearless, você não precisa aprender inglês correndo ou pulando etapas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ABORDAGEM -->
+  <section class="secao abordagem" aria-labelledby="titulo-abordagem">
+    <div class="conteiner abordagem-grade">
+      <div class="texto">
+        <h2 class="titulo" id="titulo-abordagem">Abordagem</h2>
+        <p>
+          As aulas seguem uma sequência estruturada, pensada para construir uma base sólida e fazer com que cada novo
+          conteúdo tenha conexão com o que você já aprendeu.
+        </p>
+        <p>
+          Ao longo desse processo, trabalhamos as quatro habilidades do idioma (<em lang="en"
+            >speaking, listening, reading</em
+          > e <em lang="en">writing</em>) de forma integrada, com exemplos e situações que façam sentido para a vida real.
+        </p>
+        <p>
+          O conteúdo tem uma progressão definida, mas o ritmo é acompanhado de perto. Se uma estrutura ainda não estiver
+          consolidada, podemos retomar, revisar e incluir atividades extras antes de avançar. A ideia não é simplesmente
+          “passar matéria”, mas fazer com que você realmente entenda e consiga usar o inglês.
+        </p>
+        <p>
+          As aulas também contam com <strong>material próprio</strong>, desenvolvido para tornar o aprendizado mais visual,
+          organizado e fácil de acompanhar, sempre dentro de um ambiente em que você possa perguntar, errar, tentar de novo
+          e desenvolver sua confiança no idioma.
+        </p>
+      </div>
+
+      <div class="material" aria-labelledby="titulo-material">
+        <h3 class="titulo-pequeno" id="titulo-material">Material próprio</h3>
+        <ul class="livros">
+          {
+            livros.map((l) => (
+              <li>
+                <FotoPendente descricao={`Capa do livro ${l}`} proporcao="3 / 4" />
+              </li>
+            ))
+          }
+        </ul>
+        <dl class="material-faixas">
+          <div>
+            <dt>Para adolescentes</dt>
+            <dd>
+              Conteúdos leves, visuais e próximos da realidade das alunas, com foco em construir uma base sólida, ampliar o
+              vocabulário e desenvolver a comunicação.
+            </dd>
+          </div>
+          <div>
+            <dt>Para adultas</dt>
+            <dd>
+              Uma base estruturada, explicações claras e aplicação prática do inglês em situações do cotidiano, para
+              entender o idioma e não apenas memorizar regras.
+            </dd>
+          </div>
+        </dl>
+        <Pendente id="material" detalhe="confirmar a linha completa de livros" />
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE O CURSO INCLUI -->
+  <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-inclui">
+    <span class="ponto" style="right: 9%; top: 40%" aria-hidden="true"></span>
+    <div class="conteiner">
+      <h2 class="titulo" id="titulo-inclui">O que o curso inclui</h2>
+      <ul class="lista-itens">
+        {
+          INCLUI.map((item) => (
+            <li>
+              <h3 class="titulo-pequeno">{item.titulo}</h3>
+              <p>{item.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- MODALIDADES -->
+  <section class="secao" aria-labelledby="titulo-modalidades">
+    <div class="conteiner">
+      <h2 class="titulo" id="titulo-modalidades">Modalidades</h2>
+      <div class="modalidades">
+        <article class="modalidade">
+          <div class="modalidade-nome">
+            <h3><span class="pilula pilula--vip">Aulas VIP</span></h3>
+            <Pendente id="nome-vip" />
+          </div>
+          <div class="texto">
+            <p>
+              As aulas particulares de inglês oferecem um <strong>acompanhamento mais próximo</strong> e focado nas
+              necessidades de cada aluna, <strong>respeitando seu ritmo</strong> e os pontos que precisam de mais atenção.
+            </p>
+            <p>
+              Com um horário exclusivo, <strong>você tem mais espaço</strong> para praticar, tirar dúvidas, receber
+              feedback imediato e retomar conteúdos sempre que necessário, construindo uma <strong>base sólida</strong> e
+              avançando com <strong>mais segurança</strong> ao longo do curso.
+            </p>
+          </div>
+        </article>
+
+        <article class="modalidade">
+          <div class="modalidade-nome">
+            <h3><span class="pilula pilula--dupla">Aulas em dupla</span></h3>
+          </div>
+          <div class="texto">
+            <p>
+              Uma opção para duas pessoas que desejam estudar juntas, compartilhar a experiência de aprendizado e praticar
+              o inglês em conjunto.
+            </p>
+            <p><strong>Disponível para duplas já formadas.</strong></p>
+          </div>
+        </article>
+
+        <article class="modalidade modalidade--pendente">
+          <div class="modalidade-nome">
+            <h3><span class="pilula pilula--neutra">Turma e conversação</span></h3>
+            <Pendente id="modalidades" />
+          </div>
+          <div class="texto">
+            <p>
+              <strong>Turma em grupo:</strong> turmas reduzidas, com três a quatro alunas do mesmo nível, num ambiente
+              acolhedor para aprender, participar e se comunicar.
+            </p>
+            <p>
+              <strong>Conversação:</strong> para quem já tem uma base e quer continuar praticando por meio de temas atuais,
+              situações do cotidiano e cultura pop.
+            </p>
+          </div>
+        </article>
+      </div>
+      <a class="link-mais" href="/planos/">Ver valores de cada modalidade</a>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section class="secao" aria-labelledby="titulo-faq">
+    <div class="conteiner">
+      <h2 class="titulo" id="titulo-faq">Perguntas frequentes</h2>
+      <Pendente id="faq" />
+      <div class="faq">
+        <details>
+          <summary>Preciso já saber alguma coisa de inglês para começar?</summary>
+          <p>
+            Não. Você pode começar do zero: as aulas partem do ponto em que você está, sem exigir nenhum conhecimento
+            prévio.
+          </p>
+        </details>
+        <details>
+          <summary>Sou adulta e nunca aprendi inglês. Ainda dá tempo?</summary>
+          <p>
+            Sim. Muitas alunas começam adultas. O material respeita o ritmo de cada fase da vida, sem comparação com
+            ninguém.
+          </p>
+        </details>
+        <details>
+          <summary>Preciso ter uma pronúncia boa para participar?</summary>
+          <p>
+            Não. Aqui você não precisa ter a pronúncia perfeita nem sentir vergonha por ter esquecido o que estudou. O
+            objetivo é se comunicar, e a confiança vem com a prática.
+          </p>
+        </details>
+        <details>
+          <summary>Onde as aulas acontecem?</summary>
+          <p>Online e ao vivo, pelo Google Meet. Você só precisa de internet e de um lugar tranquilo para falar.</p>
+        </details>
+        <details>
+          <summary>O material didático está incluso na mensalidade?</summary>
+          <p>
+            Não, o material é cobrado à parte. Os valores estão na <a href="/planos/">página de planos</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Como faço para começar?</summary>
+          <p>
+            Entre em contato para consultar os horários disponíveis e encontrar a modalidade que mais combina com a sua
+            rotina. A matrícula é confirmada após a assinatura do contrato e o pagamento da primeira mensalidade.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <Chamada />
+</Base>
+
+<style>
+  .abordagem {
+    padding-top: 0;
+  }
+  .abordagem-grade {
+    display: grid;
+    gap: 3.5rem;
+  }
+  @media (min-width: 60rem) {
+    .abordagem-grade {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+  .material {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    background: #fff;
+    border-radius: 1.25rem;
+  }
+  .livros {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-block: 1rem 2rem;
+  }
+  .livros :global(.foto-pendente) {
+    border-radius: 0.35rem 0.75rem 0.75rem 0.35rem;
+    padding: 0.6rem;
+  }
+  .livros :global(.foto-pendente .pendente) {
+    display: none;
+  }
+  .material-faixas {
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .material-faixas dt {
+    font-family: var(--fonte-display);
+    font-size: var(--t-h3);
+    line-height: 1.2;
+    color: var(--verde-profundo);
+  }
+  .material-faixas dd {
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
+  }
+
+  .modalidades {
+    display: grid;
+    gap: 3rem;
+    margin-block: 1rem 1rem;
+  }
+  .modalidade {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 52rem) {
+    .modalidade {
+      grid-template-columns: 22rem 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .modalidade h3 {
+    font: inherit;
+    margin: 0 0 0.5rem;
+  }
+  .modalidade .texto strong {
+    color: var(--tinta);
+  }
+  .modalidade--pendente .texto {
+    color: var(--tinta-suave);
+  }
+</style>

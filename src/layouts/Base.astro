@@ -1,0 +1,74 @@
+---
+import '@fontsource-variable/bodoni-moda/wght.css';
+import '@fontsource-variable/bodoni-moda/wght-italic.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/400-italic.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '../styles/global.css';
+
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import fotoPadrao from '../assets/fotos/mica-londres.png';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  semIndice?: boolean;
+  dadosEstruturados?: Record<string, unknown>;
+}
+
+const { titulo, descricao = SITE.descricao, semIndice = false, dadosEstruturados } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: aulas de inglês sem medo de errar`;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+// PENDENTE (fotos): trocar pela foto original em alta (1200×630) quando chegar.
+const og = await getImage({ src: fotoPadrao, width: 434, format: 'jpeg' });
+const ogUrl = new URL(og.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    {semIndice && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#2B5B3D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content="Teacher Mica sorrindo em Londres, com o Big Ben ao fundo" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {dadosEstruturados && <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />}
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Recorte orgânico das fotos (formato da capa da proposta comercial) -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <clipPath id="recorte-blob" clipPathUnits="objectBoundingBox">
+        <path
+          d="M0.47,0.015 C0.76,0 0.96,0.13 0.985,0.37 C1,0.52 0.9,0.56 0.905,0.7 C0.91,0.86 0.8,0.99 0.56,0.995 C0.27,1 0.04,0.84 0.015,0.55 C-0.01,0.25 0.19,0.03 0.47,0.015 Z"
+        ></path>
+      </clipPath>
+    </svg>
+  </body>
+</html>

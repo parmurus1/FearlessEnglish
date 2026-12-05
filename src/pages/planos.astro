@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import Pendente from '../components/Pendente.astro';
+import Chamada from '../components/Chamada.astro';
+import { INCLUI, LEGAL_PRECOS, PLANOS, reais } from '../data/conteudo';
+---
+
+<Base
+  titulo="Planos e valores"
+  descricao="Valores das aulas VIP e em dupla da Fearless English, material didático e condições de matrícula."
+>
+  <section class="pagina-topo">
+    <div class="conteiner">
+      <h1 class="titulo">Investimento</h1>
+      <p class="introducao">Mensalidades com {PLANOS.contrato}.</p>
+      <Pendente id="contrato" />
+      <Pendente id="precos" detalhe="os valores abaixo são da proposta 2026" />
+    </div>
+  </section>
+
+  <section class="secao planos" aria-label="Valores por modalidade">
+    <div class="conteiner planos-grade">
+      <article class="plano">
+        <h2 class="plano-nome"><span class="pilula pilula--vip">{PLANOS.vip.nome}</span></h2>
+        <Pendente id="nome-vip" />
+        <ul class="precos">
+          {
+            PLANOS.vip.opcoes.map((o) => (
+              <li>
+                <span class="preco-frequencia">{o.frequencia}</span>
+                <span class="preco-valor">
+                  {reais(o.valor)}
+                  <span class="preco-unidade">{o.unidade}</span>
+                </span>
+                <span class="preco-antigo">{o.antigo}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="plano-nota">Aula particular, com horário exclusivo.</p>
+      </article>
+
+      <article class="plano">
+        <h2 class="plano-nome"><span class="pilula pilula--dupla">{PLANOS.dupla.nome}</span></h2>
+        <ul class="precos">
+          {
+            PLANOS.dupla.opcoes.map((o) => (
+              <li>
+                <span class="preco-frequencia">{o.frequencia}</span>
+                <span class="preco-valor">
+                  {reais(o.valor)}
+                  <span class="preco-unidade">{o.unidade}</span>
+                </span>
+                <span class="preco-antigo">{o.antigo}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="plano-nota">{PLANOS.dupla.nota}</p>
+      </article>
+
+      <article class="plano plano--pendente">
+        <h2 class="plano-nome"><span class="pilula pilula--neutra">Turma e conversação</span></h2>
+        <Pendente id="modalidades" />
+        <p class="plano-nota">
+          Não aparecem na proposta 2026. O protótipo tinha turma de 3 a 4 alunas por R$ 160 por aluna/mês, e conversação
+          sem valor definido.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao secao--faixa secao--rosa" aria-labelledby="titulo-material">
+    <div class="conteiner extras-grade">
+      <div>
+        <h2 class="titulo" id="titulo-material">Material didático</h2>
+        <p class="texto">Material próprio da Fearless, cobrado à parte da mensalidade.</p>
+        <table class="tabela-material">
+          <caption class="sr-only">Valores do material didático</caption>
+          <tbody>
+            {
+              PLANOS.materiais.map((m) => (
+                <tr>
+                  <th scope="row">{m.nome}</th>
+                  <td>{reais(m.valor)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <Pendente id="material" />
+      </div>
+
+      <div>
+        <h2 class="titulo" id="titulo-inclui">Todas as modalidades incluem</h2>
+        <ul class="inclui-curto">
+          {INCLUI.map((i) => <li>{i.titulo}</li>)}
+        </ul>
+        <a class="link-mais" href="/aulas/">Como as aulas funcionam</a>
+      </div>
+    </div>
+    <div class="conteiner">
+      <p class="legal">{LEGAL_PRECOS}</p>
+    </div>
+  </section>
+
+  <Chamada />
+</Base>
+
+<style>
+  .planos {
+    padding-top: 1rem;
+  }
+  .planos-grade {
+    display: grid;
+    gap: 3.5rem;
+  }
+  @media (min-width: 60rem) {
+    .planos-grade {
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+  .plano-nome {
+    font: inherit;
+    margin: 0 0 0.5rem;
+  }
+  .plano-nome .pilula {
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  }
+  .precos {
+    display: grid;
+    gap: 1.75rem;
+    margin-block: 1.75rem 1.25rem;
+  }
+  @media (min-width: 36rem) and (max-width: 59.99rem) {
+    .plano:first-child .precos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .precos li {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .preco-frequencia {
+    font-weight: 500;
+  }
+  .preco-valor {
+    font-family: var(--fonte-display);
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--verde-profundo);
+  }
+  .preco-unidade {
+    white-space: nowrap;
+    font-family: var(--fonte-corpo);
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: var(--tinta-suave);
+  }
+  /* Só enquanto os preços estão pendentes: mostra o valor antigo para a Mica comparar */
+  .preco-antigo {
+    font-size: 0.8125rem;
+    color: #5c3c00;
+    background: #fff4c7;
+    padding: 0.1rem 0.4rem;
+    justify-self: start;
+    border-radius: 4px;
+  }
+  .plano-nota {
+    font-style: italic;
+    color: var(--tinta-suave);
+    max-width: 34ch;
+  }
+  .plano--pendente .plano-nota {
+    font-style: normal;
+    margin-top: 1rem;
+  }
+
+  .extras-grade {
+    display: grid;
+    gap: 3.5rem;
+    margin-bottom: 3rem;
+  }
+  @media (min-width: 52rem) {
+    .extras-grade {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+  }
+  .extras-grade .titulo {
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  }
+  .tabela-material {
+    width: 100%;
+    max-width: 26rem;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+  .tabela-material th,
+  .tabela-material td {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgb(43 91 61 / 0.2);
+    text-align: left;
+    font-weight: 500;
+  }
+  .tabela-material td {
+    text-align: right;
+    font-family: var(--fonte-display);
+    font-size: 1.5rem;
+    color: var(--verde-profundo);
+  }
+  .inclui-curto li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 1.75rem;
+    border-bottom: 1px solid rgb(43 91 61 / 0.12);
+  }
+  .inclui-curto li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.95em;
+    width: 0.45rem;
+    height: 0.8rem;
+    border-right: 2px solid var(--rosa-texto);
+    border-bottom: 2px solid var(--rosa-texto);
+    rotate: 40deg;
+  }
+</style>

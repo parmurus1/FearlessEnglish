@@ -1,0 +1,103 @@
+---
+import Logo from './Logo.astro';
+import Pendente from './Pendente.astro';
+import { NAV, SITE, linkWhatsapp } from '../data/site';
+import { PENDENCIAS } from '../data/pendencias';
+
+const whatsapp = linkWhatsapp();
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="conteiner rodape-grade">
+    <div class="rodape-marca">
+      <p class="sr-only">Fearless English by Mica</p>
+      <Logo tamanho="grande" claro />
+      <p class="rodape-assinatura">
+        Micaellen de Melo<br />
+        Professora de inglês desde {SITE.professoraDesde}
+      </p>
+    </div>
+
+    <nav aria-label="Rodapé" class="rodape-coluna">
+      <h2 class="rodape-titulo">Páginas</h2>
+      <ul>
+        {NAV.map((item) => <li><a href={item.href}>{item.rotulo}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="rodape-coluna">
+      <h2 class="rodape-titulo">Fale com a Mica</h2>
+      <ul>
+        <li>
+          {whatsapp ? <a href={whatsapp} rel="noopener">WhatsApp</a> : <Pendente id="whatsapp" />}
+        </li>
+        <li><a href={SITE.instagram} rel="noopener">Instagram {SITE.instagramUsuario}</a></li>
+        <li><a href={SITE.formulario} rel="noopener">Formulário de interesse</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="conteiner">
+    <div class="rodape-base">
+      <p>© {ano} Fearless English by Mica. Aulas online e ao vivo.</p>
+      {PENDENCIAS.length > 0 && (
+        <p><a href="/pendencias/">Ver o que falta confirmar ({PENDENCIAS.length})</a></p>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--verde-profundo);
+    color: rgb(250 247 239 / 0.82);
+    padding-block: 4rem 2rem;
+    font-size: 0.9375rem;
+  }
+  .rodape a {
+    color: var(--creme);
+    text-decoration: none;
+  }
+  .rodape a:hover {
+    color: var(--rosa-claro);
+    text-decoration: underline;
+  }
+  .rodape-grade {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 48rem) {
+    .rodape-grade {
+      grid-template-columns: 1.6fr 1fr 1.2fr;
+    }
+  }
+  .rodape-assinatura {
+    margin-top: 1.25rem;
+    line-height: 1.5;
+  }
+  .rodape-titulo {
+    font-family: var(--fonte-corpo);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--rosa-claro);
+    margin-bottom: 0.75rem;
+  }
+  .rodape-coluna li + li {
+    margin-top: 0.4rem;
+  }
+  .rodape-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(250 247 239 / 0.15);
+    font-size: 0.8125rem;
+  }
+  .rodape-base p {
+    margin: 0;
+  }
+</style>

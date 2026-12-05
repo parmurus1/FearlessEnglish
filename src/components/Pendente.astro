@@ -1,0 +1,48 @@
+---
+// Selo amarelo de "pendente" — deixa visível no site o que ainda depende
+// de resposta da Mica. Ver src/data/pendencias.ts.
+import { buscarPendencia } from '../data/pendencias';
+
+interface Props {
+  id: string;
+  /** Texto curto opcional, mostrado ao lado do título da pendência */
+  detalhe?: string;
+}
+
+const { id, detalhe } = Astro.props;
+const p = buscarPendencia(id);
+---
+
+<a class="pendente" href={`/pendencias/#${p.id}`} title={p.pergunta}>
+  <span class="pendente-rotulo">Pendente</span>
+  <span>{p.titulo}{detalhe && <>: {detalhe}</>}</span>
+</a>
+
+<style>
+  .pendente {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    margin: 0.25rem 0.5rem 0.25rem 0;
+    padding: 0.3rem 0.7rem;
+    border: 1.5px dashed #8a5a00;
+    border-radius: 6px;
+    background: #fff4c7;
+    color: #5c3c00;
+    font-family: var(--fonte-corpo);
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+  .pendente:hover {
+    background: #ffeaa0;
+  }
+  .pendente-rotulo {
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+// Espaço reservado para uma foto que ainda não chegou.
+// Mantém a proporção final para o layout não mudar quando a foto entrar.
+import Pendente from './Pendente.astro';
+
+interface Props {
+  descricao: string;
+  proporcao?: string;
+  class?: string;
+  pendencia?: string;
+}
+
+const { descricao, proporcao = '4 / 5', class: classe, pendencia = 'fotos' } = Astro.props;
+---
+
+<div class:list={['foto-pendente', classe]} style={`aspect-ratio: ${proporcao}`}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path>
+    <circle cx="12" cy="14" r="3.5"></circle>
+  </svg>
+  <span><span class="sr-only">Foto pendente: </span>{descricao}</span>
+  <Pendente id={pendencia} />
+</div>
+
+<style>
+  .foto-pendente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1rem;
+    text-align: center;
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 12px, rgb(43 91 61 / 0.05) 12px 24px),
+      var(--rosa-fundo);
+    border: 1.5px dashed rgb(43 91 61 / 0.35);
+    color: var(--verde-escuro);
+  }
+  .foto-pendente svg {
+    width: 2rem;
+    height: 2rem;
+    opacity: 0.7;
+  }
+  .foto-pendente > span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    max-width: 24ch;
+    line-height: 1.4;
+  }
+</style>

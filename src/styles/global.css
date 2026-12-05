@@ -1,0 +1,462 @@
+/* =========================================================================
+   Fearless English by Mica — estilos globais
+   Identidade: proposta comercial 2026 da Mica (Canva). Ver CLAUDE.md §4.
+   ========================================================================= */
+
+:root {
+  /* Paleta da marca (slides) */
+  --verde-escuro: #2b5b3d;
+  --verde-profundo: #173824;
+  --creme: #faf7ef;
+  --rosa-forte: #ee3d96; /* só títulos grandes (contraste 3.4:1 no creme) */
+  --rosa-claro: #efa3c0;
+  --lima: #c5e063;
+  --ciano: #1bc5d4;
+  --tinta: #1b2a20;
+
+  /* Derivados para acessibilidade (AA) */
+  --rosa-texto: #c81e78; /* botões, links, títulos pequenos — 5.0:1 no creme */
+  --rosa-pilula: #b5176c; /* texto das pílulas sobre lima/rosa-claro */
+  --rosa-fundo: #fbeaf2;
+  --rosa-sobre-verde: #f5c4d7; /* texto rosa sobre o verde — 5.2:1 */
+  --tinta-suave: #3d4a41;
+
+  /* Tipografia */
+  --fonte-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
+  --fonte-corpo: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --t-pequeno: 0.875rem; /* 14 */
+  --t-corpo: 1.0625rem; /* 17 → 18 no desktop */
+  --t-destaque: 1.375rem; /* 22 */
+  --t-h3: 1.5rem; /* 24 */
+  --t-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); /* 36 → 56 */
+  --t-h1: clamp(2.75rem, 1.7rem + 4.6vw, 5.25rem); /* 44 → 84 */
+
+  /* Espaço e medida */
+  --largura: 72rem;
+  --medida: 62ch;
+  --margem: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --secao: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --faixa: clamp(1.75rem, 1rem + 3.5vw, 4.25rem);
+
+  color-scheme: light;
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --t-corpo: 1.125rem;
+  }
+}
+
+/* ---------- reset mínimo ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: var(--fonte-corpo);
+  font-size: var(--t-corpo);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: var(--rosa-texto);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+strong {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ciano);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--verde-profundo);
+  color: var(--creme);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.pular-conteudo:focus {
+  top: 1rem;
+}
+
+/* ---------- estrutura ---------- */
+.conteiner {
+  width: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+
+.secao {
+  position: relative;
+  padding-block: var(--secao);
+}
+
+/* Faixa diagonal verde no topo da seção — motivo recorrente dos slides.
+   Mais alta à esquerda, afinando para a direita. */
+.secao--faixa {
+  padding-top: calc(var(--secao) + var(--faixa));
+}
+.secao--faixa::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--faixa);
+  background: var(--verde-escuro);
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 0 100%);
+  pointer-events: none;
+}
+
+/* Pontinho ciano decorativo — um por seção, no máximo */
+.ponto {
+  position: absolute;
+  width: clamp(0.9rem, 0.6rem + 0.8vw, 1.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ciano);
+  pointer-events: none;
+}
+
+.secao--rosa {
+  background: var(--rosa-fundo);
+}
+
+/* ---------- títulos ---------- */
+.titulo {
+  font-size: var(--t-h2);
+  color: var(--rosa-forte);
+  margin-bottom: 0.6em;
+}
+.titulo--centro {
+  text-align: center;
+}
+.titulo-pequeno {
+  font-family: var(--fonte-corpo);
+  font-size: var(--t-corpo);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--rosa-texto);
+  margin-bottom: 0.25em;
+}
+
+.introducao {
+  font-size: var(--t-destaque);
+  line-height: 1.55;
+  max-width: 40ch;
+  color: var(--tinta-suave);
+}
+
+.texto {
+  max-width: var(--medida);
+}
+.texto strong {
+  color: var(--rosa-texto);
+}
+
+/* Citação em Bodoni itálico — para frases-chave da Mica */
+.frase {
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--rosa-texto);
+  max-width: 28ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ---------- botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.botao svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+.botao--primario {
+  background: var(--rosa-texto);
+  color: #fff;
+}
+.botao--primario:hover {
+  background: var(--rosa-pilula);
+}
+.botao--contorno {
+  border-color: currentColor;
+  color: var(--verde-escuro);
+}
+.botao--contorno:hover {
+  background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+  color: var(--creme);
+}
+.botao--claro {
+  border-color: rgb(250 247 239 / 0.6);
+  color: var(--creme);
+}
+.botao--claro:hover {
+  background: var(--creme);
+  color: var(--verde-escuro);
+}
+.botao--whatsapp {
+  background: var(--verde-escuro);
+  color: var(--creme);
+}
+.botao--whatsapp:hover {
+  background: var(--verde-profundo);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+@media (max-width: 30rem) {
+  .acoes .botao {
+    width: 100%;
+  }
+}
+
+.link-mais {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+/* ---------- pílulas (modalidades) ---------- */
+.pilula {
+  display: inline-block;
+  padding: 0.35em 1.1em 0.4em;
+  border-radius: 999px;
+  font-family: var(--fonte-corpo);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--rosa-pilula);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
+}
+.pilula--vip {
+  background: var(--lima);
+}
+.pilula--dupla {
+  background: var(--rosa-claro);
+}
+.pilula--neutra {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  background: transparent;
+  border: 2px dashed var(--tinta-suave);
+  color: var(--tinta-suave);
+}
+
+/* ---------- lista "título + texto" (estilo do slide "O que o curso inclui") ---------- */
+.lista-itens {
+  display: grid;
+  gap: 2rem 4rem;
+}
+@media (min-width: 48rem) {
+  .lista-itens {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.lista-itens p {
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* ---------- foto com recorte orgânico (capa da proposta) ----------
+   O formato vem do <clipPath id="recorte-blob"> definido em Base.astro. */
+.blob {
+  clip-path: url(#recorte-blob);
+}
+.blob img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- polaroid ---------- */
+.polaroid {
+  background: #fff;
+  padding: 0.85rem 0.85rem 2.75rem;
+  box-shadow:
+    0 1px 2px rgb(23 56 36 / 0.08),
+    0 18px 40px -12px rgb(23 56 36 / 0.28);
+  rotate: -3deg;
+  max-width: 21rem;
+}
+.polaroid img,
+.polaroid .foto-pendente {
+  aspect-ratio: 1;
+  width: 100%;
+  object-fit: cover;
+}
+.polaroid figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+/* ---------- perguntas frequentes (details nativo, sem JS) ---------- */
+.faq {
+  max-width: 48rem;
+  border-top: 1px solid rgb(27 42 32 / 0.18);
+}
+.faq details {
+  border-bottom: 1px solid rgb(27 42 32 / 0.18);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--fonte-display);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--verde-profundo);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-right: 2px solid var(--rosa-texto);
+  border-bottom: 2px solid var(--rosa-texto);
+  rotate: 45deg;
+  translate: 0 -0.2rem;
+  transition: rotate 0.2s ease, translate 0.2s ease;
+}
+.faq details[open] summary::after {
+  rotate: 225deg;
+  translate: 0 0.2rem;
+}
+.faq details p {
+  max-width: var(--medida);
+  padding-bottom: 1.25rem;
+  margin: 0;
+}
+
+/* ---------- aviso legal ---------- */
+.legal {
+  font-size: var(--t-pequeno);
+  font-style: italic;
+  color: var(--tinta-suave);
+  max-width: 60ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- topo das páginas internas ---------- */
+.pagina-topo {
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+.pagina-topo .titulo {
+  font-size: var(--t-h1);
+  margin-bottom: 0.35em;
+}

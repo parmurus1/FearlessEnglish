@@ -1,0 +1,208 @@
+---
+import Logo from './Logo.astro';
+import { NAV } from '../data/site';
+
+const atual = Astro.url.pathname.replace(/\/?$/, '/');
+const ehAtual = (href: string) => (href === '/' ? atual === '/' : atual.startsWith(href));
+---
+
+<header class="cabecalho">
+  <div class="conteiner cabecalho-interno">
+    <a href="/" class="cabecalho-logo" aria-label="Fearless English by Mica, página inicial">
+      <Logo />
+    </a>
+
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-icone" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-rotulo">Menu</span>
+    </button>
+
+    <nav id="menu-principal" class="menu" aria-label="Principal">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={ehAtual(item.href) ? 'page' : undefined}>
+                {item.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/contato/" class="botao botao--primario menu-cta">Quero começar</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('.menu-botao');
+  const menu = document.getElementById('menu-principal');
+
+  if (botao && menu) {
+    const fechar = (devolverFoco = false) => {
+      botao.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-aberto');
+      if (devolverFoco) botao.focus();
+    };
+
+    botao.addEventListener('click', () => {
+      const abrir = botao.getAttribute('aria-expanded') !== 'true';
+      botao.setAttribute('aria-expanded', String(abrir));
+      document.body.classList.toggle('menu-aberto', abrir);
+      if (abrir) menu.querySelector('a')?.focus();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && botao.getAttribute('aria-expanded') === 'true') fechar(true);
+    });
+
+    // Fecha o menu se o foco sair dele (ex.: Tab depois do último link)
+    document.addEventListener('focusin', (e) => {
+      if (botao.getAttribute('aria-expanded') !== 'true') return;
+      const alvo = e.target as Node;
+      if (!menu.contains(alvo) && alvo !== botao) fechar();
+    });
+
+    window.matchMedia('(min-width: 56rem)').addEventListener('change', (m) => {
+      if (m.matches) fechar();
+    });
+  }
+</script>
+
+<style>
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* Fundo sólido de propósito: backdrop-filter faria o menu mobile
+       (position: fixed) ficar preso dentro do cabeçalho. */
+    background: var(--creme);
+    border-bottom: 1px solid rgb(43 91 61 / 0.12);
+  }
+  .cabecalho-interno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.75rem;
+  }
+  .cabecalho-logo {
+    text-decoration: none;
+    font-size: 1.05rem;
+    padding-block: 0.7rem 0.5rem;
+  }
+
+  .menu-botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--verde-escuro);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--verde-escuro);
+    font: 600 0.9375rem var(--fonte-corpo);
+    cursor: pointer;
+  }
+  .menu-icone {
+    display: grid;
+    gap: 5px;
+    width: 1.1rem;
+  }
+  .menu-icone span {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: rotate 0.2s ease, translate 0.2s ease;
+  }
+  .menu-botao[aria-expanded='true'] .menu-icone span:first-child {
+    translate: 0 3.5px;
+    rotate: 45deg;
+  }
+  .menu-botao[aria-expanded='true'] .menu-icone span:last-child {
+    translate: 0 -3.5px;
+    rotate: -45deg;
+  }
+
+  /* Mobile: painel abaixo do cabeçalho */
+  .menu {
+    display: none;
+  }
+  :global(body.menu-aberto) .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: fixed;
+    inset: 4.75rem 0 0 0;
+    padding: 2rem var(--margem) 3rem;
+    background: var(--creme);
+    overflow-y: auto;
+  }
+  :global(body.menu-aberto) {
+    overflow: hidden;
+  }
+  .menu ul {
+    display: flex;
+    flex-direction: column;
+  }
+  .menu li a {
+    display: block;
+    padding: 0.7rem 0;
+    font-family: var(--fonte-display);
+    font-size: 2.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--verde-profundo);
+    text-decoration: none;
+    border-bottom: 1px solid rgb(43 91 61 / 0.12);
+  }
+  .menu li a[aria-current='page'] {
+    color: var(--rosa-texto);
+  }
+  .menu-cta {
+    align-self: flex-start;
+  }
+
+  /* Desktop: menu em linha */
+  @media (min-width: 56rem) {
+    .menu-botao {
+      display: none;
+    }
+    .menu,
+    :global(body.menu-aberto) .menu {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      position: static;
+      padding: 0;
+      background: none;
+    }
+    .menu ul {
+      flex-direction: row;
+      gap: 1.75rem;
+    }
+    .menu li a {
+      padding: 0.4rem 0;
+      font-family: var(--fonte-corpo);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+    }
+    .menu li a:hover {
+      border-bottom-color: var(--rosa-claro);
+    }
+    .menu li a[aria-current='page'] {
+      border-bottom-color: var(--rosa-texto);
+    }
+    .menu-cta {
+      min-height: 2.75rem;
+      padding: 0.6rem 1.3rem;
+      font-size: 0.9375rem;
+    }
+  }
+</style>

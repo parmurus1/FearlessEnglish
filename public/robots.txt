@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /pendencias/
+
+Sitemap: https://fearlessenglish.com.br/sitemap-index.xml
